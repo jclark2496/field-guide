@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 13 — Who the buyer is — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="4">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 4 · Module 13 · 7 minutes</div>
+    <h1>Who the buyer is</h1>
+    <p class="soft" style="margin:0;max-width:64ch">The same sentence lands differently depending on who's across the table. Eight roles show up in these conversations. You don't need to sell to all of them — you need to know which one you're talking to, and what they're afraid of.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Name the roles that show up in AI security conversations: CISO, security operations, CIO, Chief AI/Data Officer, GRC, privacy/legal, platform engineering, business-unit leaders</li><li>Say what each one is measured on, what they're afraid of, and what a good question sounds like for them</li><li>Recognize who tends to champion and who tends to block, and why</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-13.jpg" src="../assets/video/module-13.mp4">Your browser can't play this video. <a href="../assets/video/module-13.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>The same sentence, three ways</h2>
+    <p>“Your agents are running on a shared service account” is a gift to a CISO, a threat to the platform lead who set it up, and noise to the VP who just wants the pilot to keep working. Same fact, three rooms.</p>
+    <div class="key">You don't need to sell to all eight. You need to know which one you're talking to — and what they're afraid of.</div>
+
+    <h2>The eight</h2>
+    <p>Each card: what they're measured on, what they're afraid of, one question that works, and what you'll hear if you get it wrong. Tap to flip. The <a href="../playbooks.html">Playbooks</a> carry these same seats by industry — what each one is measured on in a hospital or a plant.</p>
+    <div class="cards c2 tall" id="personas"></div>
+
+    <h2>Champions and blockers</h2>
+    <p>A pattern, not a rule. The trick isn't picking the champion. It's naming the blocker's fear before they have to.</p>
+    <div class="cols">
+      <div class="col"><h3>Champion</h3><p>The Chief AI Officer and business-unit leaders want the yes, and back whatever gets them one faster than the shadow route. Platform engineering too — if you make their life easier, not harder.</p></div>
+      <div class="col"><h3>Swing</h3><p>GRC champions when you bring evidence and stalls when you bring slides. The CIO follows whichever of the others is loudest that quarter. Security operations champions the moment a signal lands in their console, and ignores anything that doesn't.</p></div>
+      <div class="col"><h3>Blocker — until named</h3><p>The CISO and privacy/legal block until their fear is named. Name it for them and they become the strongest champions in the building, because now the yes is safe.</p></div>
+    </div>
+
+    <h2>Who's in the room</h2>
+    <p>Real meetings have three or four of these at once. Two habits. First, work out who's actually there — titles lie: “Enterprise Risk” is GRC, “Head of Data Platforms” is platform engineering, and “chief of staff to the CFO” is nobody on this list. Second, decide who to speak to first.</p>
+    <p>Two more things that help. In mid-market, three of these seats sit in one chair — the CISO, the CIO, and GRC are the same person — so the fears stack, and you name them in order. And Module 11's stage tells you which seat is talking before anyone says a title: a curious leader, a champion, a worried platform or security lead, GRC.</p>
+    <div class="key">Speak first to the person whose problem the meeting is about — usually whoever called it. And get the likely blocker's fear on the table early, not last.</div>
+    <p class="small soft">Four meetings. Tap everyone on the list who's in the room, then the one you'd speak to first.</p>
+    <div id="room"></div>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“What's working so well you'd fight to keep it? Because that's the thing I'd want to make safe to keep — not take away.”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">Someone in the meeting says: “Security keeps saying no. My team's been using it for six months anyway, and our numbers are up.” Who's talking, and what does it tell you?</p>
+    <button class="opt" data-a="0">The CISO — frustrated with their own policy.</button>
+    <button class="opt" data-a="1">A business-unit leader — the likely champion, already in shadow use, and the person who doesn't think security is their problem.</button>
+    <button class="opt" data-a="0">Platform engineering — they built it and want credit.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 13 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>Forming a point of view</h3></div><a class="cta" style="margin:0;text-decoration:none" href="../track-5/module-14.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t4-m13.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 11 — The AI governance maturity curve — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="4">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 4 · Module 11 · 7 minutes</div>
+    <h1>The AI governance maturity curve</h1>
+    <p class="soft" style="margin:0;max-width:64ch">Every customer is somewhere on one curve. Where they are decides what they worry about, what they'll buy, and which of your sentences will land. You can place them in the first ten minutes.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Place a customer on a four-stage curve — exploring, piloting, scaling, governed — from how they talk</li><li>Say what each stage worries about, what it needs, and what a good question sounds like there</li><li>Recognize that the same product conversation is wrong at three of the four stages</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-11.jpg" src="../assets/video/module-11.mp4">Your browser can't play this video. <a href="../assets/video/module-11.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>One curve, four stages</h2>
+    <p>Get the stage wrong and you're pitching an audit trail to someone who hasn't picked a chat tool yet. Get it right and the customer hears you describing their week. Drag the dial, or tap a stop on the curve. The <a href="../playbooks.html">Playbooks</a> walk this same curve per industry — what each stage looks like in a hospital or a bank.</p>
+    <div class="fig">
+      <svg id="curve" viewBox="0 0 760 262" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <path d="M40 214 L100 205 C 180 193 240 180 300 165 C 370 147 430 128 500 110 C 570 92 640 70 700 55 L730 48" fill="none" stroke="var(--c)" stroke-width="3"/>
+        <path d="M40 214 L100 200 C 180 175 240 140 300 110 C 370 70 430 40 500 30 C 570 24 640 30 700 40 L730 44" fill="none" stroke="var(--coral)" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M560 27 L560 96" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <text x="572" y="66" font-size="12" fill="var(--ink-2)">the gap</text>
+        <g font-size="12" fill="var(--ink-2)"><path d="M40 28 L64 28" stroke="var(--c)" stroke-width="3"/><text x="72" y="32">what's governed</text><path d="M200 28 L224 28" stroke="var(--coral)" stroke-width="2" stroke-dasharray="6 5"/><text x="232" y="32">what's actually running</text></g>
+        <g class="pt" data-i="0" tabindex="0" role="button" aria-label="Exploring"><circle cx="100" cy="205" r="14"/><text x="100" y="210">1</text><text class="lbl" x="100" y="246">Exploring</text></g>
+        <g class="pt" data-i="1" tabindex="0" role="button" aria-label="Piloting"><circle cx="300" cy="165" r="14"/><text x="300" y="170">2</text><text class="lbl" x="300" y="246">Piloting</text></g>
+        <g class="pt" data-i="2" tabindex="0" role="button" aria-label="Scaling"><circle cx="500" cy="110" r="14"/><text x="500" y="115">3</text><text class="lbl" x="500" y="246">Scaling</text></g>
+        <g class="pt" data-i="3" tabindex="0" role="button" aria-label="Governed"><circle cx="700" cy="55" r="14"/><text x="700" y="60">4</text><text class="lbl" x="700" y="246">Governed</text></g>
+      </svg>
+      <div id="stage"></div>
+      <div class="cap">The dashed line is what's actually running. It pulls ahead at every stage and is furthest ahead at scaling — the most activity, the least control, the most confidence.</div>
+    </div>
+
+    <h2>The gap</h2>
+    <p>The space between the two lines is the Module 3 gap: what's happening minus what's governed. It's where nearly every conversation you'll have lives. Notice where it's widest. The most dangerous stage isn't exploring — it's scaling.</p>
+    <p>The curve isn't one-way, either. Regulated customers often govern before they scale: a framework, an approved tool, and very little actually running. Same curve, lines swapped — Module 10's evidence conversation, before the activity exists.</p>
+    <div class="key">The most dangerous stage is scaling: the most activity, the least control, and the most confidence.</div>
+
+    <h2>Why the same pitch is wrong three times</h2>
+    <p>Say you sell visibility and control for AI. Here's the same pitch at each stage, and what the customer hears.</p>
+    <div class="four">
+      <div class="pat" style="--pc:var(--sky)"><h3>Exploring</h3><p class="snd">“You need governance.”</p><p><b>They hear:</b> you're slowing us down before we've started.</p><p><b>Lands?</b> No. Ask what's already in use instead.</p></div>
+      <div class="pat" style="--pc:var(--mint)"><h3>Piloting</h3><p class="snd">“Your pilot is missing half the usage.”</p><p><b>They hear:</b> that's what I was afraid of.</p><p><b>Lands?</b> Yes — because it names the gap they suspect.</p></div>
+      <div class="pat" style="--pc:var(--coral)"><h3>Scaling</h3><p class="snd">“You need an inventory and identities for your agents.”</p><p><b>They hear:</b> yes, yesterday.</p><p><b>Lands?</b> Yes — because it's the thing they're behind on.</p></div>
+      <div class="pat" style="--pc:var(--violet)"><h3>Governed</h3><p class="snd">“You need visibility.”</p><p><b>They hear:</b> we have that. What do you have that we don't?</p><p><b>Lands?</b> No — unless you're talking about drift and proof: the inventory is stale the week after it's made, and someone will ask for evidence that it isn't.</p></div>
+    </div>
+    <p>Two of four land, and not for the same reason. The conversation isn't “what does our product do.” It's “what does this stage need, and can we be that.”</p>
+
+    <h2>Hearing the stage</h2>
+    <p>The tells are in the verbs — and in who's talking.</p>
+    <ul class="takeaways">
+      <li><strong>Exploring</strong> — “trying,” “figuring out,” “should probably.” A curious leader.</li>
+      <li><strong>Piloting</strong> — “rolled out,” “pilot group,” “the policy.” A champion.</li>
+      <li><strong>Scaling</strong> — “in flight,” “who owns,” “keep up.” A worried platform or security lead.</li>
+      <li><strong>Governed</strong> — “mapped,” “evidence,” “drift,” “optimizing.” GRC.</li>
+    </ul>
+    <p>One correction to “the customer is at stage X.” Any company big enough to matter is at several stages at once: governed for the copilot, scaling agents in one division, exploring in another. Place the initiative in front of you, not the logo — and expect a different stage in the next meeting down the hall. The verbs tell you the stage; the stage tells you the seat, and Module 13 is about the seats.</p>
+    <p>And the stage is a snapshot. A customer you placed six months ago has moved. Re-place them on every call; the verbs are free.</p>
+
+    <h2>Which stage is the customer at?</h2>
+    <p class="small soft">Six things customers say. Tap the stage each one points to.</p>
+    <div class="sort" id="sort"></div>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“When you say outside the approved tool — is that something you can see today, or something you assume is happening? I ask because most teams at this point find it's about half, and that changes what the policy needs to say.”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A customer has an AI policy, an approved tool, and no idea how much usage happens outside it. Which stage — and what's the useful next question?</p>
+    <button class="opt" data-a="0">Exploring — ask which tool they should standardize on.</button>
+    <button class="opt" data-a="1">Piloting — ask whether the usage outside the approved tool is something they can see, or something they assume.</button>
+    <button class="opt" data-a="0">Governed — ask which framework they're mapped to.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 11 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>Where existing security tools fall short</h3></div><a class="cta" style="margin:0;text-decoration:none" href="module-12.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t4-m11.js"></script>
+</body>
+</html>

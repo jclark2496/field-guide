@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 9 — Agent identity and access — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="3">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 3 · Module 9 · 7 minutes</div>
+    <h1>Agent identity and access</h1>
+    <p class="soft" style="margin:0;max-width:64ch">Who is the agent, to the systems it touches? What is it allowed to do? And when it acts, whose name goes in the log? Most agents today run on a borrowed badge.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Explain non-human identity and why agents need their own, not a borrowed one</li><li>Say what goes wrong with shared service accounts, using the audit-log example</li><li>Describe least privilege for agents in plain terms</li><li>Ask the one question that reveals whether a customer has thought about this</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-9.jpg" src="../assets/video/module-9.mp4">Your browser can't play this video. <a href="../assets/video/module-9.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>Who is the agent, to your systems?</h2>
+    <p>Module 8 ended on a question: what can the agent do after it reads? That's not a model question. It's an identity question — and most companies haven't answered it.</p>
+    <div class="key">Who is the agent? What is it allowed to do? And when it does something, whose name goes in the log?</div>
+
+    <h2>Non-human identity</h2>
+    <p>Every company already has identities that aren't people: service accounts, API keys, scripts that run overnight. Security calls them non-human identities, and in most companies they outnumber the humans many times over.</p>
+    <p>Agents are the newest kind, and the first kind that decides for itself. A script does the same thing every night. An agent reads the situation and picks an action. So an agent's identity has to be able to say more than “this thing is allowed in.” It has to say “this thing did this, for this person.”</p>
+
+    <h2>The borrowed badge</h2>
+    <p>Here's how most agents get access today. Somebody connects the agent using their own login, or a shared service account that already has broad permissions. It works immediately. Nobody has to file a ticket. Picture a contractor wearing an employee's badge: they get through the doors, they get the work done, and the log at every door says the employee walked through. Coding agents are the clearest case: they run as the developer, with everything the developer can reach (Module 5).</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" aria-hidden="true">
+        <path d="M340 0 L372 58 M420 0 L388 58" fill="none" stroke="var(--ink-3)" stroke-width="3"/>
+        <rect x="368" y="56" width="24" height="12" rx="3" fill="var(--ink-3)"/>
+        <rect x="280" y="68" width="200" height="112" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+        <path d="M280 80 a12 12 0 0 1 12 -12 h176 a12 12 0 0 1 12 12 v16 h-200 z" fill="var(--c)"/>
+        <text x="380" y="86" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">Employee</text>
+        <rect x="296" y="108" width="44" height="54" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="354" y="126" font-size="15" font-weight="600" fill="var(--ink)">J. Park</text>
+        <text x="354" y="144" font-size="12" fill="var(--ink-2)">Finance operations</text>
+        <text x="354" y="161" font-size="11.5" fill="var(--ink-2)">All finance systems</text>
+        <path d="M480 150 L500 150" stroke="var(--coral)" stroke-width="2" fill="none"/>
+        <rect x="500" y="132" width="170" height="36" rx="8" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="585" y="154" font-size="12.5" font-weight="600" fill="var(--coral)" text-anchor="middle">worn by: invoice-agent</text>
+        <g fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"><rect x="60" y="70" width="120" height="30" rx="8"/><rect x="60" y="110" width="120" height="30" rx="8"/><rect x="60" y="150" width="120" height="30" rx="8"/></g>
+        <g font-size="12" fill="var(--ink-2)" text-anchor="middle"><text x="120" y="89">CRM</text><text x="120" y="129">Files</text><text x="120" y="169">Finance</text></g>
+        <path d="M280 124 L180 85 M280 124 L180 125 M280 124 L180 165" stroke="var(--ink-3)" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+        <rect x="20" y="200" width="720" height="30" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="36" y="220" font-size="12.5" fill="var(--ink-2)">log &#160;·&#160; 09:41 &#160;·&#160; <tspan font-weight="600" fill="var(--coral)">J. Park</tspan> &#160;·&#160; deleted 40 records</text>
+      </svg>
+      <div class="cap">Every door opens. Every log names the employee.</div>
+    </div>
+    <p>Now the example to tell customers. An agent is cleaning up a customer database. It misreads a rule and deletes forty records. The log says: J. Park, 09:41, deleted forty records. J. Park is in a meeting. J. Park gets the call.</p>
+    <div class="key">Nobody can prove which agent did it. Nobody can prove it was an agent at all. And the fix — pull J. Park's access — takes down J. Park.</div>
+    <p>In SaaS the borrowed badge is a consent screen. A user clicks “allow access,” and an agent, a connector, or a third-party app gets delegated permissions under that user — often broad, usually permanent — and the grants pile up in the tenant with nobody reviewing them. That's how platform agents, marketplace connectors, and the tools people install themselves get in. The question: “how many apps and agents have been granted access to your tenant, and when did anyone last look?”</p>
+
+    <h2>Shared account or scoped identity?</h2>
+    <p>The other common shortcut is the shared service account — one identity every automation uses, with permissions that grew for years because adding was easier than scoping. The fix is the same rule customers already use for people, extended to agents — and the identity platforms they already run are starting to issue identities for agents, so the work is deciding to use them. Drag between the two and watch what changes.</p>
+    <div class="fig">
+      <svg class="states" id="idfig" viewBox="0 0 760 262" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" aria-hidden="true">
+        <g font-size="12" fill="var(--ink-2)" text-anchor="middle">
+          <g fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"><rect x="590" y="22" width="140" height="28" rx="8"/><rect x="590" y="58" width="140" height="28" rx="8"/><rect x="590" y="94" width="140" height="28" rx="8"/><rect x="590" y="130" width="140" height="28" rx="8"/><rect x="590" y="166" width="140" height="28" rx="8"/><rect x="590" y="202" width="140" height="28" rx="8"/></g>
+          <text x="660" y="40">Email</text><text x="660" y="76">Files</text><text x="660" y="112">CRM</text><text x="660" y="148">Finance</text><text x="660" y="184">HR records</text><text x="660" y="220">Tickets</text>
+        </g>
+        <g class="state active" data-i="0">
+          <g font-size="12" text-anchor="middle">
+            <rect x="30" y="24" width="130" height="30" rx="8" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5"/><text x="95" y="43" fill="var(--ink)">invoice-agent</text>
+            <rect x="30" y="64" width="130" height="30" rx="8" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5"/><text x="95" y="83" fill="var(--ink)">ticket-agent</text>
+            <rect x="30" y="104" width="130" height="30" rx="8" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5"/><text x="95" y="123" fill="var(--ink)">cleanup-agent</text>
+            <rect x="30" y="144" width="130" height="30" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="95" y="163" fill="var(--ink-2)">J. Park</text>
+            <rect x="30" y="184" width="130" height="30" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="95" y="203" fill="var(--ink-2)">nightly script</text>
+          </g>
+          <path d="M160 39 L280 108 M160 79 L280 112 M160 119 L280 118 M160 159 L280 124 M160 199 L280 130" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/>
+          <rect x="280" y="84" width="200" height="72" rx="12" fill="var(--amber-t)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="380" y="114" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle">svc-integration</text>
+          <text x="380" y="134" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">one credential, grown since 2019</text>
+          <path d="M480 108 L590 36 M480 112 L590 72 M480 118 L590 108 M480 124 L590 144 M480 130 L590 180 M480 136 L590 216" stroke="var(--amber)" stroke-width="2" fill="none"/>
+          <rect x="20" y="232" width="720" height="26" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="36" y="249" font-size="12.5" fill="var(--ink-2)">log &#160;·&#160; 09:41 &#160;·&#160; <tspan font-weight="600" fill="var(--amber)">svc-integration</tspan> &#160;·&#160; deleted 40 records &#160;·&#160; which agent? which person?</text>
+        </g>
+        <g class="state" data-i="1">
+          <rect x="30" y="30" width="200" height="46" rx="10" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5"/>
+          <text x="44" y="49" font-size="13" font-weight="600" fill="var(--ink)">invoice-agent</text><text x="44" y="66" font-size="11.5" fill="var(--ink-2)">own key · acting for J. Park</text>
+          <rect x="30" y="104" width="200" height="46" rx="10" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5"/>
+          <text x="44" y="123" font-size="13" font-weight="600" fill="var(--ink)">ticket-agent</text><text x="44" y="140" font-size="11.5" fill="var(--ink-2)">own key · acting for support</text>
+          <rect x="30" y="178" width="200" height="46" rx="10" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5"/>
+          <text x="44" y="197" font-size="13" font-weight="600" fill="var(--ink)">cleanup-agent</text><text x="44" y="214" font-size="11.5" fill="var(--ink-2)">own key · acting for data team</text>
+          <path d="M230 53 L590 36 M230 53 L590 144 M230 127 L590 216 M230 201 L590 108" stroke="var(--mint)" stroke-width="2" fill="none"/>
+          <text x="410" y="16" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">only its doors — no line, no access</text>
+          <rect x="20" y="232" width="720" height="26" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="36" y="249" font-size="12.5" fill="var(--ink-2)">log &#160;·&#160; 09:41 &#160;·&#160; <tspan font-weight="600" fill="var(--mint)">invoice-agent</tspan>, acting for J. Park &#160;·&#160; read 12 invoices</text>
+        </g>
+      </svg>
+      <div id="toggle"></div>
+      <div class="cap">Least privilege, applied to agents: its own name, exactly the job's permissions, and a record of who it was working for — plus a human in the loop for the consequential actions, which is why “no delete, no payments” is the rule.</div>
+    </div>
+
+    <h2>Least privilege, in plain terms</h2>
+    <p>Four words you'll hear from security people, decoded. Tap each one for the plain version and a line to say.</p>
+    <div class="cards c2" id="cards"></div>
+
+    <h2>The one question</h2>
+    <p>You can find out whether a customer has thought about any of this with one question, and it doesn't sound like an audit. If they say “the agent's,” they've done the work — ask how. If they say “the service account” or “whoever set it up,” they've just told you the log can't tell an agent's mistake from a person's. That's usually the first thing an auditor asks about.</p>
+    <div class="say"><span class="lab">Try this in conversation</span><p>“Quick one — when an agent takes an action, what name shows up in your audit log? I ask because if it's a shared account, nobody can tell an agent's mistake from a person's, and that's usually the first thing an auditor asks about.”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A customer says: “Our agents run under the same service account as our integrations. It's been fine for years.” What's the useful thing to recognize?</p>
+    <button class="opt" data-a="0">They need to move their agents to a different platform.</button>
+    <button class="opt" data-a="1">If an agent does something wrong, the log will show the service account — they can't tell an agent's action from anyone else's, and the account reaches everything it was ever granted.</button>
+    <button class="opt" data-a="0">It's fine as long as the service account has a strong password.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 9 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>The AI governance maturity curve</h3></div><a class="cta" style="margin:0;text-decoration:none" href="../track-4/module-11.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t3-m9.js"></script>
+</body>
+</html>

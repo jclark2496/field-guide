@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 — Agentic AI in the real world — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="2">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 2 · Module 6 · 8 minutes</div>
+    <h1>Agentic AI in the real world</h1>
+    <p class="soft" style="margin:0;max-width:64ch">The most-used word in these conversations and the least defined. One sentence, one loop, three levels — and how to tell which one a customer is actually running.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Define agentic AI in one sentence</li><li>Describe the three levels of autonomy and why the risk changes at each</li><li>Describe the adoption and failure pattern, and say where the numbers come from</li><li>Say why weak risk controls are a top cause of cancelled agent projects</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-6.jpg" src="../assets/video/module-6.mp4">Your browser can't play this video. <a href="../assets/video/module-6.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>One sentence</h2>
+    <p>Generative AI creates content when you ask it to. Agentic AI plans, decides, and takes multi-step action — with less human direction along the way.</p>
+    <div class="two">
+      <div><h3>Generative AI</h3><p class="small faint" style="margin-top:-4px">creates when asked</p><p>A chatbot answers a question. Prompt in, response out. A person decides what happens next.</p><div class="q">Prompt → response</div></div>
+      <div><h3>Agentic AI</h3><p class="small faint" style="margin-top:-4px">plans, decides, acts</p><p>An agent reads a ticket, checks three systems, decides on a fix, and carries it out — without a click at each step.</p><div class="q">Ticket → check → decide → act</div></div>
+    </div>
+    <div class="key">The more autonomy a system has, the more it can do wrong before anyone notices.</div>
+
+    <h2>The loop</h2>
+    <p>Every agent runs the same loop: observe, plan, act, check, repeat. Walk one ticket through it.</p>
+    <div class="fig">
+      <svg class="stfig" id="loop" viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" aria-hidden="true">
+        <defs><marker id="m6a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink-3)"/></marker></defs>
+        <rect x="20" y="95" width="215" height="175" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="36" y="124" font-size="13.5" font-weight="600" fill="var(--ink)">Ticket #4821</text>
+        <text x="36" y="148" font-size="12" fill="var(--ink-2)">“Charged twice for one order.”</text>
+        <text x="36" y="170" font-size="12" fill="var(--ink-2)">Order 77-31 · $86.00 × 2</text>
+        <text x="36" y="205" font-size="11" fill="var(--ink-3)">tools it can reach</text>
+        <g font-size="11" fill="var(--ink)"><rect x="36" y="214" width="56" height="22" rx="11" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="64" y="229" text-anchor="middle">orders</text><rect x="98" y="214" width="72" height="22" rx="11" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="134" y="229" text-anchor="middle">payments</text><rect x="176" y="214" width="50" height="22" rx="11" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="201" y="229" text-anchor="middle">email</text></g>
+        <circle cx="490" cy="190" r="115" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="490" y="195" font-size="12" fill="var(--ink-2)" text-anchor="middle">one ticket, every time</text>
+        <g class="seg" data-i="0"><path d="M531 83 A115 115 0 0 1 579 118" fill="none" marker-end="url(#m6a)"/><circle class="node" cx="490" cy="75" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="490" y="80" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">observe</text><text x="490" y="22" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">reads the ticket</text></g>
+        <g class="seg" data-i="1"><path d="M605 196 A115 115 0 0 1 586 253" fill="none" marker-end="url(#m6a)"/><circle class="node" cx="599" cy="154" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="599" y="159" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">plan</text><text x="650" y="158" font-size="11.5" fill="var(--ink-2)">decides the steps</text></g>
+        <g class="seg" data-i="2"><path d="M520 301 A115 115 0 0 1 460 301" fill="none" marker-end="url(#m6a)"/><circle class="node" cx="558" cy="283" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="558" y="288" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">act</text><text x="600" y="338" font-size="11.5" fill="var(--ink-2)">uses the tools</text></g>
+        <g class="seg" data-i="3"><path d="M394 253 A115 115 0 0 1 375 196" fill="none" marker-end="url(#m6a)"/><circle class="node" cx="422" cy="283" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="422" y="288" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">check</text><text x="380" y="338" font-size="11.5" fill="var(--ink-2)" text-anchor="end">did it work?</text></g>
+        <g class="seg" data-i="4"><path d="M401 118 A115 115 0 0 1 449 83" fill="none" marker-end="url(#m6a)"/><circle class="node" cx="381" cy="154" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="381" y="159" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">repeat</text><text x="330" y="158" font-size="11.5" fill="var(--ink-2)" text-anchor="end">next ticket</text></g>
+      </svg>
+      <div id="steps"></div>
+      <div class="cap">The mistake, when there is one, is almost always in the plan — and the plan looked fine. Check is the only place the loop can catch itself.</div>
+    </div>
+
+    <h2>Three levels of autonomy</h2>
+    <p>Not every agent is the same agent. The difference is where the person sits in the loop. Drag the dial and watch the person move.</p>
+    <div class="fig">
+      <svg class="states" id="auto" viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" aria-hidden="true">
+        <defs><marker id="m6b" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--amber)"/></marker></defs>
+        <text x="24" y="132" font-size="12.5" font-weight="600" fill="var(--ink)">Where the person sits</text>
+        <g font-size="12" fill="var(--ink-2)"><text x="44" y="162">before every act</text><text x="44" y="192">at the exceptions</text><text x="44" y="222">after the fact</text></g>
+        <g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="30" cy="158" r="5"/><circle cx="30" cy="188" r="5"/><circle cx="30" cy="218" r="5"/></g>
+        <circle cx="490" cy="190" r="115" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+        <g stroke="var(--line)" stroke-width="3" fill="none"><path d="M531 83 A115 115 0 0 1 579 118"/><path d="M605 196 A115 115 0 0 1 586 253"/><path d="M520 301 A115 115 0 0 1 460 301"/><path d="M394 253 A115 115 0 0 1 375 196"/><path d="M401 118 A115 115 0 0 1 449 83"/></g>
+        <circle class="n" cx="490" cy="75" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="490" y="80" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">observe</text><circle class="n" cx="599" cy="154" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="599" y="159" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">plan</text><circle class="n" cx="558" cy="283" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="558" y="288" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">act</text><circle class="n" cx="422" cy="283" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="422" y="288" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">check</text><circle class="n" cx="381" cy="154" r="40" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text class="nl" x="381" y="159" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle">repeat</text>
+        <g class="state active" data-i="0">
+          <circle cx="30" cy="158" r="5" fill="var(--amber)" stroke="var(--amber)"/>
+          <path d="M606 226 L640 236" stroke="var(--amber)" stroke-width="2" fill="none"/>
+          <rect x="640" y="222" width="116" height="28" rx="14" fill="var(--amber-t)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="698" y="241" font-size="11.5" font-weight="600" fill="var(--ink)" text-anchor="middle">person approves</text>
+          <text x="490" y="360" font-size="12.5" fill="var(--ink-2)" text-anchor="middle">Copilot — a person approves before every act.</text>
+        </g>
+        <g class="state" data-i="1">
+          <circle cx="30" cy="188" r="5" fill="var(--amber)" stroke="var(--amber)"/>
+          <path d="M596 298 L640 318" stroke="var(--amber)" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+          <rect x="632" y="304" width="124" height="28" rx="14" fill="var(--amber-t)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="694" y="323" font-size="11.5" font-weight="600" fill="var(--ink)" text-anchor="middle">person · exceptions</text>
+          <text x="490" y="360" font-size="12.5" fill="var(--ink-2)" text-anchor="middle">Workflow agent — acts inside a written path; exceptions go to a person.</text>
+        </g>
+        <g class="state" data-i="2">
+          <circle cx="30" cy="218" r="5" fill="var(--amber)" stroke="var(--amber)"/>
+          <path d="M604 214 L616 214" stroke="var(--amber)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#m6b)"/>
+          <rect x="622" y="200" width="132" height="28" rx="14" fill="var(--amber-t)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="688" y="219" font-size="11.5" font-weight="600" fill="var(--ink)" text-anchor="middle">person · reviews after</text>
+          <text x="490" y="360" font-size="12.5" fill="var(--ink-2)" text-anchor="middle">Autonomous agent — decides the path; a person reviews afterwards, if anyone does.</text>
+        </g>
+      </svg>
+      <div id="dial"></div>
+      <div class="cap">The risk doesn't change because the model gets worse. It changes because the person moves later in the loop.</div>
+    </div>
+    <p>Two kinds of agent customers now meet move the person later still. Browser and computer-use agents operate a web app the way a person would, inside that person's own session, so every control sees the person. And agents that call other agents: the plan gets made two steps away from anyone who'd review it. Keeping a human in the loop for consequential actions is the control that survives both.</p>
+    <p>One more thing to ask about any agent: where it came from. A vendor template, a marketplace, or a team in-house — that decides who reviewed its permissions before it went live, and Module 8 shows what a marketplace can carry with it.</p>
+
+    <h2>How customers are deploying it</h2>
+    <div class="cols">
+      <div class="col"><h3>~40% by end of 2026</h3><p>Enterprise applications expected to include task-specific agents — up from under 5% a year earlier.</p><p class="small faint">Gartner forecast, August 2025.</p></div>
+      <div class="col"><h3>IT ops and service first</h3><p>High-volume, repeatable, measurable work. Then the back office: accounts payable, HR requests, expense approvals.</p></div>
+      <div class="col"><h3>Mid-market moves faster</h3><p>Turnkey agent features from Salesforce and Microsoft make it easy to start. Enterprises are wiring agents into older systems.</p></div>
+    </div>
+    <p>Most of what's actually in production is workflow agents. The demos are autonomous. Listen for which one the customer is describing.</p>
+
+    <h2>Where it breaks</h2>
+    <p>Adoption is broad; success is not automatic. Gartner estimated in June 2025 that more than 40% of agentic projects will be cancelled by the end of 2027. The reasons aren't “the model was bad.” They're escalating cost, unclear value — and inadequate risk controls. Both numbers are forecasts, and they get revised; say where they come from, and the year.</p>
+    <div class="key">“Inadequate risk controls” isn't a hypothetical security concern. It's one of the leading reasons real deployments get shut down.</div>
+    <p>The teams that scale agents start small: one measurable workflow, clear human checkpoints, reliable data, a known cost per task — a workflow agent with a person at the exceptions. The cancellations are mostly autonomy that outran the controls: nobody had decided what the agent could touch, or who answered for it.</p>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“Where does a person sit in the loop today — approving each action, handling exceptions, or reviewing afterwards? I ask because that's usually what decides whether the rollout survives the first bad plan.”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A customer is rolling out agents across five departments at once. What's the sharper follow-up?</p>
+    <button class="opt" data-a="0">How many agents do you have?</button>
+    <button class="opt" data-a="1">Where does a person sit in the loop — and how are you controlling what each agent is allowed to touch?</button>
+    <button class="opt" data-a="0">Which model are they built on?</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 6 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>Shadow AI and data exposure</h3></div><a class="cta" style="margin:0;text-decoration:none" href="../track-3/module-7.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t2-m6.js"></script>
+</body>
+</html>

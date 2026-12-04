@@ -1,0 +1,31 @@
+/* Field Guide — track-4/module-13.html */
+document.addEventListener('DOMContentLoaded',function(){
+
+  FG.initModule(13);
+
+  FG.flipCards("#personas",[
+    {n:"CISO",g:"shield",h:"“We already have DLP for that.”",s:"measured on risk they can defend to the board",f:[["Cares about","Risk they can explain upstairs."],["Afraid of","An incident from a tool they never approved."],["Ask them","“Which worries you more — the approved tools, or the ones you can't see?”"],["If you're wrong","“We already have DLP for that.”"]]},
+    {n:"Security operations",g:"pulse",h:"“We'd catch that in the SIEM.”",s:"the SOC lead — measured on detections and time to respond",f:[["Cares about","Seeing it fast, with context to act. The identity team, where there is one, sits beside them."],["Afraid of","An incident they had no telemetry for — and hearing about it from someone else."],["Ask them","“When an agent does something it shouldn't, what does your SOC actually see?”"],["If you're wrong","“We'd catch that in the SIEM.”"]]},
+    {n:"CIO",g:"layers",h:"“That's a security question. Talk to the CISO.”",s:"measured on the platform: standardization, cost, contracts",f:[["Cares about","One platform, fewer contracts, a number they can defend."],["Afraid of","Sprawl — twelve tools, twelve contracts, no owner."],["Ask them","“How many AI tools are you paying for that you didn't choose?”"],["If you're wrong","“That's a security question. Talk to the CISO.”"]]},
+    {n:"Chief AI / Data Officer",g:"chart",h:"“You're the department of no.”",s:"measured on adoption: use cases shipped, value shown",f:[["Cares about","Speed from idea to production."],["Afraid of","Being the one who slowed it down — or the one who broke something."],["Ask them","“What's the fastest path here from an idea to an approved agent?”"],["If you're wrong","“You're the department of no.”"]]},
+    {n:"GRC",g:"clipboard",h:"“We don't need a tool. We need a policy.”",s:"governance, risk, and compliance — measured on evidence",f:[["Cares about","Frameworks mapped, audits passed, evidence on file. Vendor risk lives here too — the people who send the AI questionnaire (Module 10)."],["Afraid of","An auditor asking for an AI inventory they don't have."],["Ask them","“If an auditor asked for your AI inventory tomorrow, what would you hand them?”"],["If you're wrong","“We don't need a tool. We need a policy.”"]]},
+    {n:"Privacy / legal",g:"doclock",h:"“We've handled that in the vendor contract.”",s:"measured on regulatory exposure",f:[["Cares about","Data rights, retention, what the contract actually says."],["Afraid of","Personal data in a prompt that nobody can retract."],["Ask them","“Where do prompts and outputs go, and for how long?”"],["If you're wrong","“We've handled that in the vendor contract.”"]]},
+    {n:"Platform engineering",g:"terminal",h:"“This will slow every deploy down.”",s:"measured on shipping",f:[["Cares about","Shipping without being blamed."],["Afraid of","Being told to add controls after the agents are live — and blamed either way."],["Ask them","“What do your agents run as today — their own identity, or a shared one?”"],["If you're wrong","“This will slow every deploy down.”"]]},
+    {n:"Business-unit leader",g:"target",h:"“Security isn't my problem.”",s:"measured on results this quarter",f:[["Cares about","The number, this quarter."],["Afraid of","Losing the tool that's working."],["Ask them","“What's working so well you'd fight to keep it?”"],["If you're wrong","“Security isn't my problem.”"]]}
+  ]);
+
+  FG.multiPick("#room",["CISO","Security operations","CIO","Chief AI / Data Officer","GRC","Privacy / legal","Platform engineering","Business-unit leader"],[
+    {s:"Kickoff with a regional bank. On the invite: the CISO, the deputy who runs their SOC, someone from “Enterprise Risk,” and the head of the team that built the customer-service agent.",a:[0,1,4,6],first:0,
+     w:"“Enterprise Risk” is GRC; the builder is platform engineering; the deputy who runs the SOC is security operations — the one who has to see the agent when it misbehaves. The CISO called it and owns the decision — start there, name the shared-account risk before the builder has to defend it, and ask the SOC lead what they'd actually see."},
+    {s:"A mid-market retailer. The CIO set the meeting; the CFO's chief of staff is there “to understand the budget”; and the VP of Marketing who runs the content-generation pilot.",a:[2,7],first:2,
+     w:"The chief of staff is a note-taker, not a buyer. The CIO convened it — start there, on sprawl and cost — then get the VP talking about the pilot early. They're the champion, and the one who thinks security isn't their problem."},
+    {s:"A healthcare system preparing for an audit. General counsel is on the call with the privacy officer, plus the newly appointed Chief AI Officer who's “scaling from three use cases to thirty.”",a:[3,5],first:5,
+     w:"Counsel and the privacy officer are one seat here: privacy/legal. The audit is why the meeting exists, so name their fear first — prompts, retention — then turn to the Chief AI Officer, who'll champion anything that makes thirty use cases safe to ship."},
+    {s:"A manufacturer's “AI working group”: the head of platform engineering, two developers, and the plant operations director who wants agents on the shop floor “by Q2.”",a:[6,7],first:6,
+     w:"No security person in the room, so platform engineering is your security conversation — start there, on identities and controls. The operations director is the champion; the Q2 deadline is the reason the controls have to exist by then."}
+  ],"Titles lie, but the eight seats don't change. Find the seat, name the fear, and speak first to whoever's problem the meeting is.",
+  {prompt:"Who's in the room? Tap everyone on the list who's there.",promptFirst:"Now tap the one you'd speak to first.",nextFirst:"Next: who first? →",yes:"Yes — that's the room. ",no:"Not quite the room — dashed means missed, red means not on the list. "});
+
+  FG.quiz(".quiz","Right. That's the business-unit leader: already using it, already getting results, and waiting for someone to make it safe to keep rather than take it away.","Not quite. “My team,” “six months anyway,” “numbers are up” — that's a business-unit leader in shadow use. The champion, if you can get them a yes.");
+
+});

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2 — How AI gets connected to a company — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="1">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  
+  <div class="mhead">
+    <div class="eyebrow">Track 1 · Module 2 · 8 minutes</div>
+    <h1>How AI gets connected to a company</h1>
+    <p class="soft" style="margin:0;max-width:64ch">A model on its own knows nothing about the customer's company. How it gets connected is where almost every security question actually lives.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Explain RAG, fine-tuning, MCP, and agents plainly — and say which one a customer is describing</li><li>Describe the plumbing between an AI app and company data</li><li>Say why nearly every AI security question lives in that plumbing, not in the model</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-2.jpg" src="../assets/video/module-2.mp4">Your browser can't play this video. <a href="../assets/video/module-2.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>The four layers</h2>
+    <p>Every AI setup you'll ever hear about is some version of this stack. Keep the picture — it comes back in almost every module from here on. Tap a layer to see what it is and the question that lives there.</p>
+    <div class="fig">
+      <div class="layers" id="layers">
+        <button class="layer l1" data-i="0"><span><b>Application</b><span>The thing a person uses — a chat window, a copilot in the CRM, a button in an app</span></span><span class="tag">who's using it</span></button>
+        <button class="layer l2" data-i="1"><span><b>Orchestration / agent</b><span>The logic that decides what to do with a request — increasingly, an agent that can plan and act</span></span><span class="tag">what it decides</span></button>
+        <button class="layer l3" data-i="2"><span><b>Tools &amp; connectors (MCP)</b><span>How the AI reaches into other systems</span></span><span class="tag">what it can reach</span></button>
+        <button class="layer l4" data-i="3"><span><b>Data &amp; systems</b><span>Documents, databases, email, internal apps — the stuff that actually matters</span></span><span class="tag">what it's allowed to see</span></button>
+      </div>
+      <div class="hsnote empty" id="hsnote">Tap a layer.</div>
+      <div class="cap">The AI plumbing. Notice what isn't a layer: the model. Customers worry about the model. The risk is almost always in how it's connected.</div>
+    </div>
+    <p>Two things that live in the orchestration layer and come up by name. An <strong>agent</strong> works in a loop: plan, call a tool, check the result, repeat — Module 6 walks one through. <strong>Guardrails</strong> are the checks on what goes into the model and what comes out; useful, and not a wall, as Module 8 shows.</p>
+    <p>Most customers meet AI inside a product they already own — the copilot in the CRM, the assistant in the office suite. There, all four layers belong to the vendor. The questions don't change; you ask them of the vendor instead, and the data layer is the customer's own tenant. Module 7 and the <a href="../playbooks.html">Playbooks</a> pick this up.</p>
+
+    <h2>Giving the model your information</h2>
+    <p>The model needs to know things about the customer's company. The simplest way is the one people use all day: paste it into the prompt, where it sits in the context window for that one conversation. The other two ways are the ones customers mix up constantly.</p>
+    <div class="two">
+      <div><h3>RAG</h3><p class="small faint" style="margin-top:-4px">retrieval-augmented generation</p><p>At the moment someone asks, the system finds the relevant documents, hands them to the model with the question, and the model answers using them. Nothing is taught ahead of time.</p><p><em>Like handing someone the right file before they answer.</em></p><div class="q">The question: which documents can the system reach, and who's allowed to see them?</div></div>
+      <div><h3>Fine-tuning</h3><p class="small faint" style="margin-top:-4px">teaching it beforehand</p><p>Training the model a little further on the company's own examples so it picks up their patterns, tone, or vocabulary.</p><p><em>Like sending someone on a course before they start the job.</em></p><div class="q">The question: what data went into the model, and can it come back out?</div></div>
+    </div>
+    <p>Most companies use RAG. It's cheaper, faster to change, and doesn't put their data inside the model. But the two get described the same way — “our AI knows all our policies” — and the security questions are different.</p>
+    <p>One detail worth knowing about RAG. Before it can retrieve anything, the system builds an <strong>index</strong> of the documents — customers will say “vector database” or “embeddings” — and that index is a copy of the data, with its own access rules. Unless retrieval checks what the person asking is allowed to see, at the moment they ask, the assistant can surface anything the index holds. That's how most copilot oversharing incidents happen: files shared with everyone years ago, that nobody knew about, now one question away.</p>
+    <div class="key">The best RAG question: does it check what the person asking is allowed to see — or just what the index contains?</div>
+
+    <h2>Reaching into systems: tools and MCP</h2>
+    <p>Answering questions is one thing. Taking action is another. For an AI to update a record, send a message, or check a system, it needs a connection — called a <strong>tool</strong> — and the model decides when to use it.</p>
+    <p><strong>MCP</strong> — Model Context Protocol — is the standard that's emerged for those connections. Instead of custom code for every system, a company runs an MCP server for each one, and any AI application can plug in.</p>
+    <div class="key">MCP is a standard connector between AI and company systems. Convenient — and every connection is a new door.</div>
+    <p>This is the layer to watch. Who set up each connection? What can it read? What can it change? Was anyone from security in the room? Those questions have real answers, and most customers can't give them yet.</p>
+
+    <h2>Which layer is the customer describing?</h2>
+    <p class="small soft">Six things customers say. Tap the layer each one is really about.</p>
+    <div class="sort" id="sort"></div>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“That's useful — is that because it pulls the policy documents in when someone asks, or was the model trained on them? I ask because the access question is pretty different in each case.”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A customer says their AI “knows all our policies.” Why does it matter which mechanism that is?</p>
+    <button class="opt" data-a="0">It doesn't — either way the AI has the policies.</button>
+    <button class="opt" data-a="1">RAG raises an access question (what can it reach); fine-tuning raises a data question (what went in and can it come out).</button>
+    <button class="opt" data-a="0">Fine-tuning is always the safer option.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 2 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>The AI stack, by customer size</h3></div><a class="cta" style="margin:0;text-decoration:none" href="../track-2/module-3.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t1-m2.js"></script>
+</body>
+</html>

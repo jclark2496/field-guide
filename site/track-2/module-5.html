@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5 — The tools and vendor landscape — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="2">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 2 · Module 5 · 8 minutes · Go deeper</div>
+    <h1>The tools and vendor landscape</h1>
+    <p class="soft" style="margin:0;max-width:64ch">“We're rolling out Agentforce alongside Copilot, and engineering is on Claude Code.” You don't need to be a product expert on any of them. You need to know which bucket each one goes in — because the bucket tells you the governance question.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Place any tool a customer names into a category: copilot, platform agent, general-purpose assistant, AI coding tool, or infrastructure</li><li>Explain why developers are usually the heaviest and least-governed AI users in a company</li><li>Predict a customer's likely tools from their core systems</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-5.jpg" src="../assets/video/module-5.mp4">Your browser can't play this video. <a href="../assets/video/module-5.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>Five categories</h2>
+    <p>Almost everything a customer names goes in one of five buckets, and each bucket has one governance question. Tap any tile.</p>
+    <div class="fig">
+      <div class="landscape" id="landscape">
+        <div class="lcol" style="--lc:var(--sky)"><b>Copilots</b><button class="ltile" data-i="0">Microsoft 365 Copilot</button><button class="ltile" data-i="1">Gemini in Google Workspace</button><button class="ltile" data-i="2">Einstein in Salesforce</button><button class="ltile" data-i="17">Meeting assistants</button><button class="ltile" data-i="19">AI in the security stack</button></div>
+        <div class="lcol" style="--lc:var(--violet)"><b>Platform agents</b><button class="ltile" data-i="3">Agentforce</button><button class="ltile" data-i="4">Copilot Studio agents</button><button class="ltile" data-i="5">ServiceNow AI agents</button><button class="ltile" data-i="18">Automation platforms with AI steps</button></div>
+        <div class="lcol" style="--lc:var(--amber)"><b>General-purpose assistants</b><button class="ltile" data-i="6">ChatGPT Enterprise</button><button class="ltile" data-i="7">Claude</button><button class="ltile" data-i="8">Perplexity</button></div>
+        <div class="lcol" style="--lc:var(--coral)"><b>AI coding tools</b><button class="ltile" data-i="9">Cursor</button><button class="ltile" data-i="10">GitHub Copilot</button><button class="ltile" data-i="11">Claude Code</button><button class="ltile" data-i="12">Codex</button></div>
+        <div class="lcol" style="--lc:var(--mint)"><b>Infrastructure</b><button class="ltile" data-i="13">Model gateway</button><button class="ltile" data-i="14">MCP servers</button><button class="ltile" data-i="15">Vector database</button><button class="ltile" data-i="16">Agent framework</button></div>
+      </div>
+      <div class="hsnote empty" id="hsnote">Tap a tile.</div>
+      <div class="cap">Plain names, no logos, and the names change every quarter. The five buckets don't.</div>
+    </div>
+
+    <h2>Developers: heaviest, least governed</h2>
+    <p>A coding tool doesn't sit in a chat window. It sits in the editor and the terminal. It reads the whole repository — including the config files with the secrets in them — runs commands, calls APIs, and opens pull requests. The security tooling the company already has was built to watch browsers and email, not an agent working inside a developer's shell. And the developers picked the tools themselves, usually before anyone asked.</p>
+    <div class="key">Ask a security team which coding assistants are in use, and how many can run commands. Most can't answer either half.</div>
+
+    <h2>Using AI vs. building AI</h2>
+    <p>One question changes the whole conversation: is the customer <em>using</em> AI tools, or <em>building</em> AI products?</p>
+    <div class="two">
+      <div><h3>Using</h3><p class="small faint" style="margin-top:-4px">most mid-market customers</p><p>A usage problem: who's using what, on which account, connected to what. Everything in Track 3 applies.</p><div class="q">The tools are the vendor's. The usage is theirs.</div></div>
+      <div><h3>Building</h3><p class="small faint" style="margin-top:-4px">most enterprises, on the platform team</p><p>A plumbing problem: an agent for their own customers, a model in their own app. Same four layers — but they own every one, and they're the vendor now.</p><div class="q">Their customers will ask them the questions in this course.</div></div>
+    </div>
+
+    <h2>Vendor follows infrastructure</h2>
+    <p>The shortcut that saves guesswork: companies pick the AI tool that matches the system they already run.</p>
+    <p>It also explains why the inventory misses things. AI arrives as an add-on to a contract the company already has, so procurement never sees a new vendor and nobody's list gets a new line. That's how Module 3's “found out about” happens.</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" aria-hidden="true">
+        <defs><marker id="m5a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink-3)"/></marker></defs>
+        <g font-size="12.5">
+          <rect x="40" y="12" width="240" height="28" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="52" y="31" fill="var(--ink)" font-weight="600">Salesforce</text>
+          <path d="M290 26 L388 26" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#m5a)"/>
+          <rect x="400" y="12" width="320" height="28" rx="8" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="412" y="31" fill="var(--ink)">Agentforce, Einstein copilots</text>
+          <rect x="40" y="50" width="240" height="28" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="52" y="69" fill="var(--ink)" font-weight="600">Microsoft 365</text>
+          <path d="M290 64 L388 64" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#m5a)"/>
+          <rect x="400" y="50" width="320" height="28" rx="8" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="412" y="69" fill="var(--ink)">Microsoft 365 Copilot, Copilot Studio agents</text>
+          <rect x="40" y="88" width="240" height="28" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="52" y="107" fill="var(--ink)" font-weight="600">Google Workspace</text>
+          <path d="M290 102 L388 102" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#m5a)"/>
+          <rect x="400" y="88" width="320" height="28" rx="8" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="412" y="107" fill="var(--ink)">Gemini in Workspace</text>
+          <rect x="40" y="126" width="240" height="28" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="52" y="145" fill="var(--ink)" font-weight="600">ServiceNow for IT</text>
+          <path d="M290 140 L388 140" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#m5a)"/>
+          <rect x="400" y="126" width="320" height="28" rx="8" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="412" y="145" fill="var(--ink)">ServiceNow AI agents</text>
+          <rect x="40" y="164" width="240" height="28" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="52" y="183" fill="var(--ink)" font-weight="600">Azure · AWS · Google Cloud</text>
+          <path d="M290 178 L388 178" stroke="var(--ink-3)" stroke-width="1.5" marker-end="url(#m5a)"/>
+          <rect x="400" y="164" width="320" height="28" rx="8" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="412" y="183" fill="var(--ink)">Azure OpenAI · Bedrock · Vertex AI (custom apps)</text>
+          <rect x="40" y="202" width="240" height="28" rx="8" fill="var(--bg)" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="52" y="221" fill="var(--ink)" font-weight="600">Developers</text>
+          <path d="M290 216 L388 216" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <rect x="400" y="202" width="320" height="28" rx="8" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="412" y="221" fill="var(--ink)">whatever they picked — usually two or three things</text>
+        </g>
+      </svg>
+      <div class="cap">Add them up and almost nobody has one platform. The more platforms, the more the connective layer matters — and the less likely anyone's looking at it as one thing.</div>
+    </div>
+
+    <h2>Predict the stack</h2>
+    <p>You can do this before AI ever comes up, from the systems a customer mentions in the first five minutes. Pick one in each column and read off the likely stack.</p>
+    <div id="predict"></div>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“It sounds like you're running Agentforce for customer-facing work and Copilot everywhere else, with the engineers on their own tools. Is there one team keeping track of how all of that connects to your systems, or has it grown organically?”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A customer runs Salesforce for sales and Microsoft 365 for everything else. What are they most likely running for AI?</p>
+    <button class="opt" data-a="0">A single custom-built platform.</button>
+    <button class="opt" data-a="1">Agentforce for CRM work and Copilot across the rest — a hybrid, with two agent platforms side by side.</button>
+    <button class="opt" data-a="0">Nothing yet; they'd need to build first.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 5 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>Agentic AI in the real world</h3></div><a class="cta" style="margin:0;text-decoration:none" href="module-6.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t2-m5.js"></script>
+</body>
+</html>

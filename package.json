@@ -1,0 +1,14 @@
+{
+  "name": "field-guide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Internal courseware: AI security, for sellers. Static site, no build step.",
+  "scripts": {
+    "test": "node scripts/check.js",
+    "serve": "sh scripts/serve.sh",
+    "deploy": "sh scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

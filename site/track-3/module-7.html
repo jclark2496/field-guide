@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7 — Shadow AI and data exposure — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="3">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 3 · Module 7 · 7 minutes</div>
+    <h1>Shadow AI and data exposure</h1>
+    <p class="soft" style="margin:0;max-width:64ch">Shadow AI is people using AI tools that IT and security never approved and can't see. It sounds like a hypothetical. It's most of the usage.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>State the shadow AI numbers, and their sources, with confidence</li><li>Explain why blocking doesn't work and where usage goes instead</li><li>Name browser extensions as a channel most customers haven't considered</li><li>Connect exposure to compliance obligations that apply regardless of approval</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-7.jpg" src="../assets/video/module-7.mp4">Your browser can't play this video. <a href="../assets/video/module-7.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>The numbers</h2>
+    <p>Four numbers to know cold. Before each one, guess. You'll guess low — everyone does — and the gap is the lesson. Each one carries its source and year, because you'll be asked “says who,” and because they move.</p>
+    <div id="guess"></div>
+
+    <h2>The iceberg</h2>
+    <p>Above the waterline: the approved tool, the policy, the pilot group. That's what the company can see, and it's what they'll describe to you. Below it: everything else. What goes below isn't exotic: customer records, financials, source code, and screenshots — with credentials in them, because assistants read images now. Tap a marker.</p>
+    <div class="fig">
+      <svg id="iceberg" viewBox="0 0 760 312" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <rect x="0" y="112" width="560" height="200" rx="16" fill="var(--sky)" opacity=".12"/>
+        <path d="M290 112 L375 38 L460 112 Z" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
+        <path d="M230 112 L520 112 L560 190 L490 292 L280 292 L180 200 Z" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5" opacity=".9"/>
+        <path d="M20 112 L540 112" stroke="var(--sky)" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="24" y="102" font-size="12" fill="var(--ink-2)">waterline — what the company can see</text>
+        <text x="566" y="52" font-size="12.5" font-weight="600" fill="var(--ink)">Sanctioned</text>
+        <text x="566" y="70" font-size="11.5" fill="var(--ink-2)">the tool, the policy, the pilot</text>
+        <text x="566" y="150" font-size="12.5" font-weight="600" fill="var(--ink)">Shadow</text>
+        <text x="566" y="168" font-size="11.5" fill="var(--ink-2)">bigger than everything above</text>
+        <g class="pt" data-i="0" tabindex="0" role="button" aria-label="The approved tool"><circle cx="375" cy="82" r="14"/><text x="375" y="87">1</text><text class="lbl" x="566" y="96" style="text-anchor:start">1 · Approved tool</text></g>
+        <g class="pt" data-i="1" tabindex="0" role="button" aria-label="Personal accounts"><circle cx="300" cy="170" r="14"/><text x="300" y="175">2</text><text class="lbl" x="566" y="196" style="text-anchor:start">2 · Personal accounts · 47%</text></g>
+        <g class="pt" data-i="2" tabindex="0" role="button" aria-label="Browser extensions"><circle cx="460" cy="200" r="14"/><text x="460" y="205">3</text><text class="lbl" x="566" y="222" style="text-anchor:start">3 · Browser extensions</text></g>
+        <g class="pt" data-i="3" tabindex="0" role="button" aria-label="Pasted confidential data"><circle cx="370" cy="250" r="14"/><text x="370" y="255">4</text><text class="lbl" x="566" y="248" style="text-anchor:start">4 · Pasted data · 57%</text></g>
+        <g class="pt" data-i="4" tabindex="0" role="button" aria-label="AI inside the approved tools"><circle cx="250" cy="142" r="14"/><text x="250" y="147">5</text><text class="lbl" x="566" y="274" style="text-anchor:start">5 · AI inside approved tools</text></g>
+        <text x="566" y="300" font-size="11.5" fill="var(--ink-2)">200+ policy violations a month</text>
+      </svg>
+      <div class="hsnote empty" id="hsnote">Tap a marker.</div>
+      <div class="cap">When a customer says “we have Copilot,” they're describing the tip. The conversation is about the rest.</div>
+    </div>
+
+    <h2>Why blocking doesn't work</h2>
+    <p>The first instinct is to block: put the chat sites on the firewall list, done. Here's what actually happens. Usage moves to personal phones on cellular, to personal accounts on the home laptop, to a browser extension that never touches the blocked domain — every one of them a place the company logs nothing. The most-blocked companies are often the blindest.</p>
+    <div class="key">Blocking doesn't shrink the number. It shrinks the view. The customer who says “we blocked it” has usually told you the least about what's happening, not the most.</div>
+    <p>The stance that works: people use these because they work. The goal is to see the usage and move it onto company accounts, not to stop it — which is the difference between a security team and the department of no (Module 13).</p>
+
+    <h2>The channel nobody's counted: browser extensions</h2>
+    <p>A grammar checker. A note-taker. A “summarize this page” button. Each asks for permission to read every page, and people click yes. From that moment it reads the CRM, the inbox, the finance dashboard — in real time, whatever's on screen — and sends it wherever it sends it. Nobody remembers granting it, and it never shows up as AI usage in any log, because it isn't a chat site.</p>
+    <p>Ask a security team how many browser extensions have page-read access across the company. Most can't answer. That's the point.</p>
+
+    <h2>It applies whether they approved it or not</h2>
+    <p>The obligation doesn't care about approval. Under the EU AI Act, employers are responsible for making sure staff use AI competently — approved tool or not. Data protection rules apply to personal data pasted into a chat box exactly as they apply to it anywhere else.</p>
+    <div class="key">“We didn't know employees were using it” is not a defense. It's a description of the problem.</div>
+    <p class="small soft">Ungoverned agents are the same story with the ability to act — that's Module 9. Where this goes next: Module 11 places the customer on the curve, Module 12 is about what can actually see this usage, and the <a href="../playbooks.html">Playbooks</a> say what leaks in a hospital or a bank.</p>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“That usually moves it rather than stops it — phones, personal accounts, extensions. Is the usage outside the block something you can see today, or something you assume isn't there?”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A customer says: “We blocked ChatGPT at the firewall, so we're covered.” What's the useful thing to recognize?</p>
+    <button class="opt" data-a="0">They've solved the chat-tool problem — move the conversation on to agents.</button>
+    <button class="opt" data-a="1">Blocking moved the usage — to phones, personal accounts, and extensions — and took their visibility with it. Ask what they can see outside the block.</button>
+    <button class="opt" data-a="0">Firewall blocks can't be enforced, so it never worked in the first place.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 7 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>How AI gets attacked</h3></div><a class="cta" style="margin:0;text-decoration:none" href="module-8.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t3-m7.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversations — Field Guide</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a href="index.html">Modules</a><a href="concepts.html">Concepts</a><a class="active" href="conversations.html">Conversations</a><a href="playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main>
+  <h1>Conversations</h1>
+  <p class="lede">Not scripts. Composite calls, built from real ones and taken apart so you can see what each line is doing, questions with the reasoning behind them, and a place to practice.</p>
+  <div class="subtabs">
+    <button class="active" data-sub="dissect">Calls, dissected</button>
+    <button data-sub="questions">Questions worth asking</button>
+    <button data-sub="practice">Practice</button>
+    <button data-sub="test">Test yourself</button>
+  </div>
+
+  <div class="sub active" id="sub-dissect">
+    <p class="small soft">Pick a call. At each turn, choose what you'd do next, then see what the rep actually said and why. The <a href="playbooks.html">Playbooks</a> carry questions and lines by industry.</p>
+    <div class="chips calls" id="calls"></div>
+    <div id="call"></div>
+  </div>
+
+  <div class="sub" id="sub-questions"><div id="qlist" style="max-width:1000px"></div></div>
+
+  <div class="sub" id="sub-practice">
+    <div style="max-width:1000px">
+      <p class="small soft">A customer says something. Write what you'd actually say back, then compare it to a model response and the reasoning. No scoring — the point is to notice the difference.</p>
+      <div class="small faint" id="scenMeta"></div>
+      <div class="scene"><span class="who">Customer says</span><p id="scenText"></p></div>
+      <div id="scenWrite">
+        <label class="small soft" for="repInput">Your response</label>
+        <textarea id="repInput" rows="4" placeholder="What would you say next?"></textarea>
+        <button class="cta" style="margin-top:0" id="compareBtn">Compare</button>
+      </div>
+      <div class="cmp" id="cmp">
+        <div class="c"><span class="k">What you said</span><p id="yourText"></p></div>
+        <div class="c model"><span class="k">A model response</span><p id="modelText"></p><span class="k">Why it works</span><p class="soft" id="modelWhy"></p></div>
+      </div>
+      <div class="pnav" id="pnav"><button class="cta" style="margin:0" id="nextBtn">Next scenario</button><button class="linkish" id="retryBtn">Try this one again</button></div>
+    </div>
+  </div>
+  <div class="sub" id="sub-test">
+    <div style="max-width:1000px">
+      <p class="small soft">Three mock calls, ten turns each, crossing all four tracks. Pick the move at every turn; at the end you'll see which modules the misses belong to. No pass mark, no gate. Your best result stays in this browser. Run them as often as you like.</p>
+      <div class="chips calls" id="tests"></div>
+      <div id="test"></div>
+    </div>
+  </div>
+</main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/js/test.js"></script>
+<script src="assets/js/conversations.js"></script>
+</body>
+</html>

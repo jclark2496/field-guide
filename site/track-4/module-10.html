@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10 — The governance landscape — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="4">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 4 · Module 10 · 7 minutes · Go deeper</div>
+    <h1>The governance landscape</h1>
+    <p class="soft" style="margin:0;max-width:64ch">You don't need to know the frameworks. You need to recognize the names, and hear what a customer means by them — because “we comply with,” “we map to,” and “we're certified to” are three different conversations.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Recognize the EU AI Act, NIST AI RMF, ISO 42001, and the main sector rules, and say what each is in a sentence</li><li>Explain risk tiers — some AI uses are regulated harder than others</li><li>Ask what a customer is being measured against, and understand the answer</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-10.jpg" src="../assets/video/module-10.mp4">Your browser can't play this video. <a href="../assets/video/module-10.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>Three kinds of thing</h2>
+    <p>Every framework a customer names is one of three kinds.</p>
+    <div class="cols">
+      <div class="col"><h3>A law</h3><p>You comply with it, or you don't. The EU AI Act; GDPR for the data inside; DORA for EU financial firms; in the US, no single AI law: sector rules (HIPAA, the banks' model-risk guidance) and a growing set of state laws — Colorado's, New York's. The specifics by industry are in the <a href="../playbooks.html">Playbooks</a>.</p></div>
+      <div class="col"><h3>A voluntary framework</h3><p>Nobody makes you. You map to it because a board, a customer, or an auditor asked. NIST AI RMF: govern, map, measure, manage. “Mapping to NIST” means a structure and a gap list. Not the NIST Cybersecurity Framework most security teams already map to — CSF is security, AI RMF is AI risk, and a customer can be on one without the other.</p></div>
+      <div class="col"><h3>A certifiable standard</h3><p>An auditor checks. ISO/IEC 42001 is the AI management-system standard, the way 27001 is for security. “Going for 42001” means an inventory, policies, and evidence — and someone paid to verify them.</p></div>
+    </div>
+    <div class="key">Comply with. Map to. Certified to. Say each one back in the customer's own words and you'll sound like you've read it.</div>
+
+    <h2>The map</h2>
+    <div class="fig">
+      <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" aria-hidden="true">
+        <g font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="230" y="24">Law</text><text x="450" y="24">Voluntary framework</text><text x="670" y="24">Certifiable standard</text></g>
+        <g font-size="12.5" font-weight="600" fill="var(--ink-2)"><text x="20" y="80">EU</text><text x="20" y="160">US</text><text x="20" y="240">Global</text></g>
+        <path d="M120 36 L760 36 M120 116 L760 116 M120 196 L760 196" stroke="var(--line)" stroke-width="1.5"/>
+        <g font-size="11.5" fill="var(--ink)">
+          <rect x="130" y="44" width="200" height="20" rx="6" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1"/><text x="140" y="58">EU AI Act</text>
+          <rect x="130" y="68" width="200" height="20" rx="6" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1"/><text x="140" y="82">GDPR — the data inside</text>
+          <rect x="130" y="92" width="200" height="20" rx="6" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1"/><text x="140" y="106">DORA — financial services</text>
+          <rect x="130" y="124" width="200" height="20" rx="6" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1"/><text x="140" y="138">HIPAA — health data</text>
+          <rect x="130" y="148" width="200" height="20" rx="6" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1"/><text x="140" y="162">Model-risk guidance — banking</text>
+          <rect x="130" y="172" width="200" height="20" rx="6" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1"/><text x="140" y="186">Colorado, New York — state laws</text>
+          <rect x="350" y="124" width="200" height="20" rx="6" fill="var(--sky-t)" stroke="var(--sky)" stroke-width="1"/><text x="360" y="138">NIST AI RMF</text>
+          <rect x="350" y="204" width="200" height="20" rx="6" fill="var(--sky-t)" stroke="var(--sky)" stroke-width="1" stroke-dasharray="3 3"/><text x="360" y="218">OWASP LLM Top 10 · a security list</text>
+          <rect x="570" y="204" width="180" height="20" rx="6" fill="var(--mint-t)" stroke="var(--mint)" stroke-width="1"/><text x="580" y="218">ISO/IEC 42001</text>
+        </g>
+        <g font-size="11.5" fill="var(--ink-3)" text-anchor="middle"><text x="450" y="80">—</text><text x="670" y="80">—</text><text x="670" y="160">—</text><text x="230" y="240">—</text></g>
+        <text x="130" y="276" font-size="11.5" fill="var(--ink-2)">Laws you comply with · frameworks you map to · standards you're certified to. Names change; the three kinds don't.</text>
+      </svg>
+      <div class="cap">The US row is a patchwork by design. The rules by industry — who owns each, and what to ask — are in the <a href="../playbooks.html">Playbooks</a>.</div>
+    </div>
+
+    <h2>Risk tiers</h2>
+    <p>The idea underneath the EU AI Act, and increasingly everything else: not all AI uses are regulated the same. When a customer says “the AI Act applies to us,” the useful next question is <em>which tier</em>. Tap one.</p>
+    <div class="fig">
+      <svg id="tiers" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <path d="M330 20 L430 20 L460 80 L300 80 Z" fill="var(--coral-t)" stroke="var(--coral)" stroke-width="1.5"/>
+        <path d="M300 84 L460 84 L500 145 L260 145 Z" fill="var(--amber-t)" stroke="var(--amber)" stroke-width="1.5"/>
+        <path d="M260 149 L500 149 L540 210 L220 210 Z" fill="var(--sky-t)" stroke="var(--sky)" stroke-width="1.5"/>
+        <path d="M220 214 L540 214 L580 280 L180 280 Z" fill="var(--mint-t)" stroke="var(--mint)" stroke-width="1.5"/>
+        <g font-size="12.5" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="380" y="55">banned</text><text x="380" y="119">high-risk</text><text x="380" y="184">transparency</text><text x="380" y="251">minimal</text></g>
+        <g font-size="11.5" fill="var(--ink-2)" text-anchor="middle"><text x="380" y="266">most of what customers run</text></g>
+        <text x="40" y="56" font-size="11.5" fill="var(--ink-2)">harder</text><text x="40" y="256" font-size="11.5" fill="var(--ink-2)">lighter</text>
+        <path d="M60 68 L60 240" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g class="pt" data-i="0" tabindex="0" role="button" aria-label="Banned"><circle cx="620" cy="50" r="14"/><text x="620" y="55">1</text><text class="lbl" x="690" y="55">Banned</text></g>
+        <g class="pt" data-i="1" tabindex="0" role="button" aria-label="High-risk"><circle cx="620" cy="115" r="14"/><text x="620" y="120">2</text><text class="lbl" x="690" y="120">High-risk</text></g>
+        <g class="pt" data-i="2" tabindex="0" role="button" aria-label="Transparency"><circle cx="620" cy="180" r="14"/><text x="620" y="185">3</text><text class="lbl" x="695" y="185">Transparency</text></g>
+        <g class="pt" data-i="3" tabindex="0" role="button" aria-label="Minimal"><circle cx="620" cy="247" r="14"/><text x="620" y="252">4</text><text class="lbl" x="690" y="252">Minimal</text></g>
+      </svg>
+      <div class="hsnote empty" id="hsnote">Tap a tier.</div>
+      <div class="cap">A company running a support chatbot and a company screening job applicants are in completely different places — and only one of them has a compliance project.</div>
+    </div>
+
+    <h2>The frameworks, one card each</h2>
+    <p>What it is, who cares, and a line to say. Tap to flip.</p>
+    <div class="cards c2 tall" id="frameworks"></div>
+
+    <h2>Reading the room by framework</h2>
+    <p>A framework name tells you three things you already know how to use. The stage from Module 11 — nobody mapping to ISO 42001 is exploring. The buyer from Module 13 — a framework name in the first ten minutes usually means GRC or legal is in the room. And what evidence means to them: for a law, proof of compliance; for a framework, a gap assessment; for a standard, an audit trail.</p>
+    <div class="key">“What are you being measured against on this — a framework, a regulation, an internal policy?” Then listen for which of the three kinds they name.</div>
+    <p>One more thing customers measure against: the AI vendor questionnaire. They now send one to every AI vendor, and your own company gets them. It asks whether the vendor trains on customer data, how long prompts are kept, and which sub-processors sit behind the product — Module 4's second-vendor question, from the other side of the table. That's what evidence looks like when the customer is the one asking.</p>
+
+    <h2>Which frameworks apply?</h2>
+    <p class="small soft">Six customers. Tap every framework likely to be in the conversation, then reveal.</p>
+    <div id="apply"></div>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“That usually starts with the inventory — what's running, who owns it, what it touches. Is that a list you have today, or the thing the project is going to have to produce?”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A GRC lead says: “We're mapping to ISO 42001 this year.” What does that tell you?</p>
+    <button class="opt" data-a="0">They're legally required to certify, so the timeline is fixed by a regulator.</button>
+    <button class="opt" data-a="1">They're going for a certifiable standard — an auditor will want an inventory, policies, and evidence — so ask what's in the inventory today.</button>
+    <button class="opt" data-a="0">ISO 42001 is the EU AI Act's certification scheme, so they must be selling into Europe.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 10 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>The AI governance maturity curve</h3></div><a class="cta" style="margin:0;text-decoration:none" href="module-11.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t4-m10.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4 — Deployment patterns — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="2">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 2 · Module 4 · 7 minutes</div>
+    <h1>Deployment patterns</h1>
+    <p class="soft" style="margin:0;max-width:64ch">Every customer decided early where their model runs. Most don't think of it as a security decision. It sets more of their posture than anything they buy afterwards.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Recognize the four patterns from how a customer talks: vendor SaaS, hyperscaler-hosted, self-hosted open-weight, and hybrid</li><li>Explain why a customer picks each one, and what they gain and give up</li><li>Ask the data-residency and shared-responsibility questions that follow from each</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-4.jpg" src="../assets/video/module-4.mp4">Your browser can't play this video. <a href="../assets/video/module-4.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>Where does the model run?</h2>
+    <p>Customers tell you which choice they made all the time — they just don't say it directly. “We turned on Copilot.” “It's all inside our Azure tenant.” “We run Llama ourselves.” “Depends on the use case.” Four sentences, four patterns.</p>
+    <div class="key">Where the model runs decides whose building the data is in, who patches the model, what the logs say and who keeps them — and what “our data never leaves” actually means.</div>
+    <p>The four-layer stack from Module 2 is the same in every case: application, orchestration, connectors, data. What changes is who runs the bottom of it, and where.</p>
+
+    <h2>The four patterns</h2>
+    <p>Each one has a tell — the kind of name the customer uses.</p>
+    <div class="four">
+      <div class="pat" style="--pc:var(--sky)"><h3>Vendor SaaS</h3><p class="snd">“We use Copilot.”</p><p>The AI company's own service: ChatGPT Enterprise, Microsoft 365 Copilot, Claude Enterprise, Gemini in Google Workspace. The vendor runs the model, the infrastructure, and the app. Sounds like a product name.</p><p><b>Gain:</b> speed, zero operations, the vendor's security team.</p><p><b>Give up:</b> the most control. Data goes to the vendor; retention and training rules live in the contract tier — the terms to ask for by name are “no training on our data” and “zero data retention.”</p></div>
+      <div class="pat" style="--pc:var(--violet)"><h3>Hyperscaler-hosted</h3><p class="snd">“It's in our Azure tenant.”</p><p>A model run by a cloud they already trust, inside their own account: Azure OpenAI, Amazon Bedrock, Google Vertex AI. The model may be closed or open-weight — either way, the cloud serves it. Sounds like a cloud name.</p><p><b>Gain:</b> residency, plus the identity, network, and logging controls they already run.</p><p><b>Give up:</b> they still don't own the model, and still pay per token. And the cloud's default abuse monitoring logs prompts unless the tenant opts out — ask whether they have.</p></div>
+      <div class="pat" style="--pc:var(--coral)"><h3>Self-hosted, open-weight</h3><p class="snd">“We run Llama ourselves.”</p><p>Public weights — Llama, Mistral, DeepSeek, Qwen — on hardware they run themselves, whether that's a data center or their own GPU instances in a cloud. Sounds like a model name plus the word “ourselves.”</p><p><b>Gain:</b> nothing leaves, no per-token bill, free to fine-tune.</p><p><b>Give up:</b> the vendor's jobs. Provenance, patching, serving, and access are now theirs.</p></div>
+      <div class="pat" style="--pc:var(--amber)"><h3>Hybrid</h3><p class="snd">“Depends on the use case.”</p><p>More than one of the above, usually with a gateway or router deciding which request goes where. Where most enterprises actually land.</p><p><b>Gain:</b> the right fit per workload.</p><p><b>Give up:</b> consistency — plus a new thing to own: the rule that routes.</p></div>
+    </div>
+    <p>Two more that hide inside the first pattern. <strong>AI inside software the customer already owns</strong> — the assistant in the CRM, the summaries in the ticketing tool — is vendor SaaS with a twist: the software vendor usually calls a second company's model behind the scenes, so the data goes to two vendors under two sets of terms, and the customer has read one of them. The question: “which model provider is behind that feature, and under what terms?”</p>
+    <p><strong>On-device</strong> is the small pattern that sits outside every server-side control: models developers run on their own laptops, AI built into the operating system and the browser, AI PCs. Nothing goes to a vendor — and nothing goes through any control the customer runs, either. It matters most to endpoint-minded customers, and it comes back in the coding-tool conversation in Module 5.</p>
+
+    <h2>The trade, and who owns what</h2>
+    <p>Put the four on a line. At one end, convenience: the vendor does everything and the customer controls the least. At the other, control: the customer does everything and nothing is convenient. Cost sits underneath — SaaS and hyperscaler charge per token; self-hosting charges in GPUs and people. At high volume, people move toward control for reasons that have nothing to do with security.</p>
+    <p>Customers already know shared responsibility from cloud: the provider secures the platform, the customer secures what they put on it. The same line exists for AI. Drag the dial and watch where it sits.</p>
+    <div class="fig">
+      <div id="dial"></div>
+      <div class="lhead"><b>Who owns what at this stop</b><span class="lkey"><span class="own v">Vendor</span><span class="own s">Shared</span><span class="own y">You</span></span></div>
+      <div class="ledger" id="ledger">
+        <div class="lrow"><span><b>The model itself</b><span>weights, updates, safety tuning</span></span><span class="own"></span></div>
+        <div class="lrow"><span><b>The infrastructure it runs on</b><span>GPUs, scaling, patching the stack</span></span><span class="own"></span></div>
+        <div class="lrow"><span><b>Where the data sits</b><span>region and residency</span></span><span class="own"></span></div>
+        <div class="lrow"><span><b>Prompts and logs</b><span>how long they're kept, whether they train anything</span></span><span class="own"></span></div>
+        <div class="lrow"><span><b>Who can call it</b><span>identity and access to the model</span></span><span class="own"></span></div>
+        <div class="lrow"><span><b>Connectors and agents</b><span>the plumbing from Module 2</span></span><span class="own"></span></div>
+        <div class="lrow"><span><b>What people put in</b><span>usage, accounts, policy</span></span><span class="own"></span></div>
+      </div>
+      <div class="cap">Every step toward control, something that was the vendor's problem becomes the customer's. That's the whole module in one sentence.</div>
+    </div>
+    <p>Notice what never moves. Connectors, agents, and what people put in are the customer's in every pattern. The plumbing questions from Module 2 don't go away when you self-host — they're joined by new ones.</p>
+
+    <h2>Regulated industries: different gaps, not fewer</h2>
+    <p>Banks, hospitals, and public-sector customers lean toward self-hosting, or a hyperscaler inside their own tenant. For a sensible reason: residency, auditors, and a rule that says the data stays in the building. The rules themselves, by industry, are in the <a href="../playbooks.html">Playbooks</a>.</p>
+    <p>Here's the part to say out loud: that doesn't shrink the risk. It moves it. A self-hosted model has no vendor doing safety tuning or patching. The weights came from a public model hub — provenance is now their problem, and Module 8 shows why. The serving stack is a piece of infrastructure the security team has never run. And every question about connectors, agents, and what employees paste in is exactly the same as it was.</p>
+    <div class="key">“Nothing leaves” is not the same as “nothing goes wrong.” Self-hosted moves the risk. It doesn't remove it.</div>
+
+    <h2>Which pattern is the customer describing?</h2>
+    <p class="small soft">Six things customers say. Tap the pattern each one points to.</p>
+    <div class="sort" id="sort"></div>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“Is that running in your own tenant, or through the vendor's service? I ask because the responsibility line sits in a different place — and the questions I'd ask about residency and logging change with it.”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A bank says it's running Llama on its own infrastructure. What did they gain, and what did they just take on?</p>
+    <button class="opt" data-a="0">Full control — and they eliminated the AI risk, because nothing leaves the building.</button>
+    <button class="opt" data-a="1">Residency and control over the model — and everything the vendor used to do: where the weights came from, patching, the serving stack, and access to it.</button>
+    <button class="opt" data-a="0">Lower risk, because open-weight models are safer than vendor models.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 4 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>Agentic AI in the real world</h3></div><a class="cta" style="margin:0;text-decoration:none" href="module-6.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t2-m4.js"></script>
+</body>
+</html>

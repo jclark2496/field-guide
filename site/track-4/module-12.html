@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 12 — Where existing security tools fall short — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="4">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 4 · Module 12 · 8 minutes</div>
+    <h1>Where existing security tools fall short</h1>
+    <p class="soft" style="margin:0;max-width:64ch">“We already have DLP.” They do, and it works. So does the CASB, the identity platform, the endpoint agent, and the SIEM. This is what each one actually does for AI traffic — including the parts it does well — and exactly where each thins out.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Say what DLP, CASB/SSE, IAM, EDR, and SIEM each already do for AI traffic — honestly, including the parts they do well</li><li>Name exactly where each one thins out with AI</li><li>Describe the category of AI-specific signal that fills the gap, and why it has to land in the SOC</li><li>Answer “we already have DLP” without arguing</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-12.jpg" src="../assets/video/module-12.mp4">Your browser can't play this video. <a href="../assets/video/module-12.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>What the existing tools do, honestly</h2>
+    <p>The honest version of this conversation is the one that lands: keep all of it, and here's what it can't see.</p>
+    <div class="four">
+      <div class="pat" style="--pc:var(--sky)"><h3>DLP</h3><p class="snd">Does well: patterns leaving on inspected channels</p><p>A card number pasted into a chat box gets caught — if it matches a pattern and the channel is one DLP watches.</p><p><b>Thins out:</b> prompts are semantic (“summarize this contract” has no pattern), outputs are brand-new content, and half the usage runs through channels it doesn't inspect.</p></div>
+      <div class="pat" style="--pc:var(--mint)"><h3>CASB / SSE</h3><p class="snd">Does well: sanctioned SaaS traffic, known domains</p><p>Tells you people are visiting known AI domains from the corporate network, and can block them.</p><p><b>Thins out:</b> personal accounts on phones, browser extensions that never touch the blocked domain — and blocking moves usage rather than stopping it.</p></div>
+      <div class="pat" style="--pc:var(--violet)"><h3>IAM</h3><p class="snd">Does well: who can log in to what</p><p>The right tool for the agent-identity problem — once agents have identities of their own.</p><p><b>Thins out:</b> today most agents run under a human's login or a shared account, so IAM sees a person. Personal AI accounts aren't in it at all.</p></div>
+      <div class="pat" style="--pc:var(--coral)"><h3>EDR</h3><p class="snd">Does well: processes, files, commands on the device</p><p>Half-sees a coding agent running commands, and may catch a malicious model loader executing.</p><p><b>Thins out:</b> it sees a browser process, not which tab is an AI tool. And an agent doing exactly what it was told isn't malware.</p></div>
+      <div class="pat" style="--pc:var(--amber)"><h3>SIEM / XDR</h3><p class="snd">Does well: correlating everything it's fed</p><p>Where the SOC works. Can catch the consequence — a burst of outbound mail — if the agent's actions are logged as the agent's.</p><p><b>Thins out:</b> it can only correlate what arrives. By default, no AI signal arrives.</p></div>
+    </div>
+
+    <h2>Two more you'll hear</h2>
+    <div class="two">
+      <div><h3>“The AI tool has its own controls.”</h3><p>It does. The sanctioned assistant ships with audit logs, retention settings, and data policies of its own, and they're worth switching on.</p><p><b>Thins out:</b> they cover that one tool and see nothing outside it — and Module 7 put roughly half the usage outside it. They're the vendor's view of the vendor's product.</p></div>
+      <div><h3>“Our cloud security covers AI.”</h3><p>Cloud security platforms now sell AI posture features, and they're real: they find the models, datasets, and notebooks sitting in the cloud account, and who can reach them.</p><p><b>Thins out:</b> posture is what exists. Runtime is what's happening — the prompts, the agents, the extensions, the person on a personal account. One isn't the other, and most of Track 3 is runtime.</p></div>
+    </div>
+
+    <h2>The grid</h2>
+    <p>Five tools across the top, the AI risks from Track 3 down the side. Tap any cell for the reason. Notice where the gaps cluster: below the application layer, in the agents and connectors — exactly where Track 3 said the risk lives.</p>
+    <div class="fig">
+      <div class="cgwrap"><div id="grid"></div></div>
+      <div class="hsnote empty" id="hsnote">Tap a cell.</div>
+      <div class="cap">The gaps aren't anyone's failure. These tools were built to watch browsers, email, and endpoints — and they still do. Cells are typical deployments; a specific customer's tools may inspect more, so ask. Email security and the firewall aren't columns because they behave like CASB here: they see the channel, not the instruction — an injected email is clean to a human and clean to the gateway.</div>
+    </div>
+
+    <h2>The new signals</h2>
+    <p>Five kinds of signal exist now that didn't need to before. Describe them as a category, not a product. None replaces anything on the grid — they're the rows the grid can't fill.</p>
+    <ul class="takeaways">
+      <li><strong>AI-use detection</strong> — knowing a request <em>is</em> AI use, including inside a browser extension or on a personal account, rather than “web traffic.”</li>
+      <li><strong>Prompt-injection detection</strong> — reading what goes into and comes out of a model for instructions that shouldn't be there.</li>
+      <li><strong>AI-aware data protection</strong> — understanding a prompt semantically, not by regex, and treating an output as content that can leak.</li>
+      <li><strong>Tool and memory integrity</strong> — knowing what an MCP tool actually does, and whether an agent's memory or retrieval store has been seeded. Memory poisoning is injection that persists.</li>
+      <li><strong>Agent identity and action attribution</strong> — which agent did what, for whom, with which tool.</li>
+    </ul>
+
+    <h2>Where the signals have to land</h2>
+    <p>The SOC — an in-house team on an XDR, or an MDR service — is where context lives. It already has the identity events, the endpoint events, the network events. An AI-security signal that stays in its own console is one more dashboard nobody watches. It has to arrive in the SIEM and the XDR next to everything else, so “an agent sent forty emails” sits beside “this agent runs under svc-integration” and “that account touched the payment system.”</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif" aria-hidden="true">
+        <defs><marker id="m12a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink-3)"/></marker></defs>
+        <text x="20" y="14" font-size="11.5" font-weight="600" fill="var(--ink-2)">existing tools</text>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="160" height="26" rx="7" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="30" y="42">DLP</text>
+          <rect x="20" y="58" width="160" height="26" rx="7" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="30" y="76">CASB / SSE</text>
+          <rect x="20" y="92" width="160" height="26" rx="7" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="30" y="110">IAM</text>
+          <rect x="20" y="126" width="160" height="26" rx="7" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><text x="30" y="144">EDR</text>
+        </g>
+        <text x="20" y="180" font-size="11.5" font-weight="600" fill="var(--c)">new AI signals</text>
+        <g font-size="11.5" fill="var(--ink)">
+          <rect x="20" y="188" width="200" height="22" rx="7" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="30" y="204">AI-use detection (incl. browser)</text>
+          <rect x="20" y="214" width="200" height="22" rx="7" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="30" y="230">prompt-injection detection</text>
+          <rect x="20" y="240" width="200" height="22" rx="7" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="30" y="256">AI-aware data protection</text>
+          <rect x="20" y="266" width="200" height="22" rx="7" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="30" y="282">tool &amp; memory integrity</text>
+          <rect x="20" y="292" width="200" height="22" rx="7" fill="var(--t)" stroke="var(--c)" stroke-width="1.5"/><text x="30" y="308">agent identity &amp; actions</text>
+        </g>
+        <g stroke="var(--ink-3)" stroke-width="1.5" fill="none"><path d="M180 37 L330 150"/><path d="M180 71 L330 155"/><path d="M180 105 L330 160"/><path d="M180 139 L330 165"/></g>
+        <g stroke="var(--c)" stroke-width="1.5" fill="none"><path d="M220 199 L330 175"/><path d="M220 225 L330 180"/><path d="M220 251 L330 185"/><path d="M220 277 L330 190"/><path d="M220 303 L330 195"/></g>
+        <rect x="330" y="120" width="170" height="100" rx="12" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
+        <text x="415" y="162" font-size="16" font-weight="600" fill="var(--ink)" text-anchor="middle">SIEM / XDR</text>
+        <text x="415" y="184" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">correlation — all of it, together</text>
+        <path d="M500 170 L568 170" stroke="var(--ink-3)" stroke-width="2" fill="none" marker-end="url(#m12a)"/>
+        <rect x="580" y="120" width="160" height="100" rx="12" fill="var(--ink)" stroke="none"/>
+        <text x="660" y="158" font-size="16" font-weight="600" fill="var(--bg)" text-anchor="middle">MDR / SOC</text>
+        <text x="660" y="180" font-size="11.5" fill="var(--bg)" text-anchor="middle" opacity=".8">the AI signal next to</text>
+        <text x="660" y="196" font-size="11.5" fill="var(--bg)" text-anchor="middle" opacity=".8">identity, endpoint, network</text>
+      </svg>
+      <div class="cap">Alongside, not instead of — and only if the new signals arrive where the analysts already are.</div>
+    </div>
+    <div class="key">An XDR, MDR, or SOC that can't see AI traffic, AI signals, and AI threats isn't partly effective against AI attacks. It's blind to them — the injection, the poisoned tool, the agent on a borrowed badge all look like normal, permitted activity.</div>
+
+    <h2>Where does this land?</h2>
+    <p class="small soft">Six things that happen. Tap the existing tools that would catch each one, at least partly — or tap none — then reveal.</p>
+    <div id="land"></div>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“Keep it — it's catching real things. Two questions I'd add. What's watching the prompts, the extensions, and the agents — the things DLP wasn't built to read? And when one of those does something, does that signal reach your SOC? Because an XDR that can't see AI traffic is blind to a class of attacks it was never built to see.”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A CISO says: “We already have DLP, so prompts are covered.” What's the honest answer?</p>
+    <button class="opt" data-a="0">DLP can't do anything with AI — they need to replace it.</button>
+    <button class="opt" data-a="1">DLP catches known patterns on the channels it inspects — keep it. Prompts are semantic and the channels are new, so ask what's watching the prompts, the extensions, and the agents — and whether that reaches the SOC.</button>
+    <button class="opt" data-a="0">Agreed — a DLP policy on the chat site closes the gap.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 12 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>Who the buyer is</h3></div><a class="cta" style="margin:0;text-decoration:none" href="module-13.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t4-m12.js"></script>
+</body>
+</html>

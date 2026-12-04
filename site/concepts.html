@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts — Field Guide</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>.clayout{display:grid;grid-template-columns:1fr 440px;gap:32px;align-items:start;margin-top:8px;} @media(max-width:1000px){.clayout{grid-template-columns:1fr;} .chips{grid-template-columns:1fr 1fr;}} .chips{grid-template-columns:1fr 1fr;}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a href="index.html">Modules</a><a class="active" href="concepts.html">Concepts</a><a href="conversations.html">Conversations</a><a href="playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main>
+    <h1>Concepts</h1>
+    <p class="lede">The terms you'll hear, in plain language, with an analogy that holds up and what the customer is usually worried about. Grouped the way the plumbing works, so browsing teaches the shape.</p>
+    <div class="clayout">
+      <div id="groups"></div>
+      <div class="cpanel" id="cpanel"></div>
+    </div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/js/concepts.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 — The AI stack, by customer size — Field Guide</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-track="2">
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../index.html"><i></i>Field Guide</a>
+    <nav class="nav"><a class="active" href="../index.html">Modules</a><a href="../concepts.html">Concepts</a><a href="../conversations.html">Conversations</a><a href="../playbooks.html">Playbooks</a></nav>
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  </header>
+  <main class="narrow" style="padding-left:0;padding-right:0">
+  <a class="back" href="../index.html">← All modules</a>
+
+  <div class="mhead">
+    <div class="eyebrow">Track 2 · Module 3 · 7 minutes</div>
+    <h1>The AI stack, by customer size</h1>
+    <p class="soft" style="margin:0;max-width:64ch">Every customer already has an AI stack, whether they've named it or not. You can predict most of it from one fact: how big they are.</p>
+  </div>
+
+  <div class="goals"><b>After this, you can</b>
+    <ul><li>Predict roughly what's running from company size alone</li><li>Name the four recurring challenges — visibility, data exposure, ungoverned access, inconsistent policy — and say which layer each lives in</li><li>Recognize the governance gap widening as the stack grows</li></ul></div>
+
+  <div class="seg"><button class="active" data-fmt="read">Read</button><button data-fmt="video">Watch the primer</button></div>
+  <div class="fmt" id="fmt-video"><video class="video" controls preload="metadata" playsinline poster="../assets/video/module-3.jpg" src="../assets/video/module-3.mp4">Your browser can't play this video. <a href="../assets/video/module-3.mp4">Download it</a> instead.</video><p class="small soft">A short primer, not the whole module — the Read tab has the full depth.</p><button class="cta readbtn" type="button" data-fmt="read">Read the module</button></div>
+
+  <div class="fmt active" id="fmt-read">
+    <h2>Three sizes, one stack</h2>
+    <p>Module 2 gave you the four layers: application, orchestration, connectors, data. Here they are three times — at a small company, a mid-market one, and an enterprise. Filled rows are what's running. The amber outline is what anyone's actually watching — a dashed bar under a row means only part of it. Tap a column.</p>
+    <div class="fig">
+      <svg id="stacks" viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <!-- small business -->
+        <g class="pt" data-i="0" tabindex="0" role="button" aria-label="Small business"><circle cx="58" cy="34" r="14"/><text x="58" y="39">1</text><text class="lbl" x="150" y="39">Small business</text></g>
+        <g font-size="11.5">
+          <rect x="40" y="70" width="200" height="44" rx="8" fill="var(--sky-t)" stroke="var(--sky)" stroke-width="1.5"/><text x="52" y="88" fill="var(--ink)" font-weight="600">Application</text><text x="52" y="104" fill="var(--ink-2)">2 features inside existing tools</text>
+          <rect x="40" y="122" width="200" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="52" y="140" fill="var(--ink-3)" font-weight="600">Orchestration / agent</text><text x="52" y="156" fill="var(--ink-3)">nothing yet</text>
+          <rect x="40" y="174" width="200" height="44" rx="8" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="52" y="192" fill="var(--ink-3)" font-weight="600">Tools &amp; connectors</text><text x="52" y="208" fill="var(--ink-3)">nothing yet</text>
+          <rect x="40" y="226" width="200" height="44" rx="8" fill="var(--mint-t)" stroke="var(--mint)" stroke-width="1.5" opacity=".6"/><text x="52" y="244" fill="var(--ink)" font-weight="600">Data &amp; systems</text><text x="52" y="260" fill="var(--ink-2)">a slice: the CRM's own data</text>
+          <text x="40" y="300" font-size="12" fill="var(--ink-2)">owned by whoever signed up</text>
+          <text x="40" y="318" font-size="12" fill="var(--amber)" font-weight="600">governed: —</text>
+        </g>
+        <!-- mid-market -->
+        <g class="pt" data-i="1" tabindex="0" role="button" aria-label="Mid-market"><circle cx="298" cy="34" r="14"/><text x="298" y="39">2</text><text class="lbl" x="380" y="39">Mid-market</text></g>
+        <g font-size="11.5">
+          <rect x="280" y="70" width="200" height="44" rx="8" fill="var(--sky-t)" stroke="var(--sky)" stroke-width="1.5"/><text x="292" y="88" fill="var(--ink)" font-weight="600">Application</text><text x="292" y="104" fill="var(--ink-2)">5–10 tools, roughly one per team</text>
+          <rect x="280" y="122" width="200" height="44" rx="8" fill="var(--violet-t)" stroke="var(--violet)" stroke-width="1.5" opacity=".6"/><text x="292" y="140" fill="var(--ink)" font-weight="600">Orchestration / agent</text><text x="292" y="156" fill="var(--ink-2)">a few built-in agents switched on</text>
+          <rect x="280" y="174" width="200" height="44" rx="8" fill="var(--amber-t)" stroke="var(--amber)" stroke-width="1.5" opacity=".6"/><text x="292" y="192" fill="var(--ink)" font-weight="600">Tools &amp; connectors</text><text x="292" y="208" fill="var(--ink-2)">a connector to the shared drive</text>
+          <rect x="280" y="226" width="200" height="44" rx="8" fill="var(--mint-t)" stroke="var(--mint)" stroke-width="1.5"/><text x="292" y="244" fill="var(--ink)" font-weight="600">Data &amp; systems</text><text x="292" y="260" fill="var(--ink-2)">CRM, shared drives, tickets</text>
+          <path d="M282 119 L402 119" stroke="var(--amber)" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
+          <text x="280" y="300" font-size="12" fill="var(--ink-2)">IT knows about 3 of the tools</text>
+          <text x="280" y="318" font-size="12" fill="var(--amber)" font-weight="600">governed: part of one layer</text>
+        </g>
+        <!-- enterprise -->
+        <g class="pt" data-i="2" tabindex="0" role="button" aria-label="Enterprise"><circle cx="538" cy="34" r="14"/><text x="538" y="39">3</text><text class="lbl" x="612" y="39">Enterprise</text></g>
+        <g font-size="11.5">
+          <rect x="520" y="70" width="200" height="44" rx="8" fill="var(--sky-t)" stroke="var(--sky)" stroke-width="1.5"/><text x="532" y="88" fill="var(--ink)" font-weight="600">Application</text><text x="532" y="104" fill="var(--ink-2)">dozens of tools plus custom apps</text>
+          <rect x="520" y="122" width="200" height="44" rx="8" fill="var(--violet-t)" stroke="var(--violet)" stroke-width="1.5"/><text x="532" y="140" fill="var(--ink)" font-weight="600">Orchestration / agent</text><text x="532" y="156" fill="var(--ink-2)">custom agents, several models</text>
+          <rect x="520" y="174" width="200" height="44" rx="8" fill="var(--amber-t)" stroke="var(--amber)" stroke-width="1.5"/><text x="532" y="192" fill="var(--ink)" font-weight="600">Tools &amp; connectors</text><text x="532" y="208" fill="var(--ink-2)">MCP servers, a model gateway</text>
+          <rect x="520" y="226" width="200" height="44" rx="8" fill="var(--mint-t)" stroke="var(--mint)" stroke-width="1.5"/><text x="532" y="244" fill="var(--ink)" font-weight="600">Data &amp; systems</text><text x="532" y="260" fill="var(--ink-2)">everything, across regions</text>
+          <rect x="516" y="66" width="208" height="52" rx="10" fill="none" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>
+          <path d="M522 171 L622 171" stroke="var(--amber)" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>
+          <text x="520" y="300" font-size="12" fill="var(--ink-2)">platform team, committee, a policy</text>
+          <text x="520" y="318" font-size="12" fill="var(--amber)" font-weight="600">governed: on paper, lagging</text>
+        </g>
+      </svg>
+      <div class="hsnote empty" id="hsnote">Tap a column.</div>
+      <div class="cap">What's running grows with size. What's governed grows too — slower. The distance between them is the gap, and it opens underneath the application layer, in the agents and connectors nobody inventoried.</div>
+    </div>
+
+    <h2>The gap</h2>
+    <p>Not “do you have AI” — everyone does. “How much of what's running does anyone actually see?” The application layer is what companies see, because it's what they bought. The gap opens in the layers below it. At small and mid sizes there's a second gap on top: most of what's running is on free or personal accounts — Module 1's consumer-versus-enterprise question, at scale. Module 7 has the numbers.</p>
+    <div class="key">What's running grows fast. What's governed grows slowly. The gap between them is the conversation.</div>
+
+    <h2>The four challenges</h2>
+    <p>Regardless of size, four problems come up again and again. Each one lives in a layer. You don't need to diagnose which one a customer has — you need to recognize the shape when they describe it.</p>
+    <div class="four">
+      <div class="pat" style="--pc:var(--sky)"><h3>Visibility</h3><p class="snd">Lives in: Application</p><p>Nobody has the full list of tools and agents. Gets worse with every team that picks its own.</p></div>
+      <div class="pat" style="--pc:var(--mint)"><h3>Data exposure</h3><p class="snd">Lives in: Data &amp; systems</p><p>Sensitive data pasted into tools, or reached by a connector, with no way to pull it back.</p></div>
+      <div class="pat" style="--pc:var(--violet)"><h3>Ungoverned access</h3><p class="snd">Lives in: Orchestration and connectors</p><p>Agents and connectors granted more than they need, because nobody reviewed what they could touch. The layers companies see least.</p></div>
+      <div class="pat" style="--pc:var(--amber)"><h3>Inconsistent policy</h3><p class="snd">Lives in: every layer</p><p>Rules made tool by tool instead of one policy across the stack. Lives everywhere — which is the problem.</p></div>
+    </div>
+
+    <h2>Size it up</h2>
+    <p>You can do this in the first five minutes of a call, from clues you'd hear anyway: headcount, core systems, who owns AI, whether the word “agent” has come up. Predict the stack, then ask a question that assumes it. Module 5 has the product names behind each one. A second predictor: regulated or not. That tells you where the model runs (Module 4) and which <a href="../playbooks.html">Playbook</a> applies.</p>
+    <p class="small soft">Six companies. Predict the stack from the clues.</p>
+    <div class="sort" id="size"></div>
+
+    <div class="say"><span class="lab">Try this in conversation</span><p>“That's the pattern we see most at your size — a tool per team, and IT finding out later. Does anyone have the full list yet, or is that the thing that's hard to get?”</p></div>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick check</h3>
+    <p class="small soft">A mid-market customer says three teams each picked their own AI tool. What's the most useful thing to recognize?</p>
+    <button class="opt" data-a="0">They need to consolidate to one vendor.</button>
+    <button class="opt" data-a="1">IT probably doesn't have a full inventory — that's a visibility gap, and it's the mid-market pattern.</button>
+    <button class="opt" data-a="0">They're too small to need governance yet.</button>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <button class="cta" id="completeBtn">Mark module 3 complete</button>
+  <div class="next"><div><span class="k">Up next</span><h3>Deployment patterns</h3></div><a class="cta" style="margin:0;text-decoration:none" href="module-4.html">Keep going</a></div>
+  </main>
+  <footer class="site-footer">Free to use and share.</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script src="../assets/js/t2-m3.js"></script>
+</body>
+</html>
