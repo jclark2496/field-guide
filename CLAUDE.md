@@ -1,6 +1,6 @@
 # Field Guide — project instructions
 
-Open courseware site that teaches sellers and sales engineers to have credible, confident conversations about AI risk and security. Static HTML/CSS/JS, no build step, no framework. Public and free to use (code MIT, content CC BY 4.0; see `LICENSE`). Served behind a strict Content-Security-Policy.
+Open courseware site that teaches sellers and sales engineers to have credible, confident conversations about AI risk and security. Static HTML/CSS/JS, no build step, no framework. Public and free to use (code MIT, content CC0, public domain with no credit asked, since December 13, 2026; see `LICENSE`). Served behind a strict Content-Security-Policy.
 
 Read `docs/handoff.md` first — it explains what's been tried and rejected, the bugs that shaped the rules, and what's blocked. Then `docs/curriculum-plan.md`, which defines all 14 modules, their learning goals, visuals, and interactives.
 

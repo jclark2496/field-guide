@@ -44,6 +44,6 @@ To build your own training site from it, keep `site/assets/site.js`. It holds th
 
 ## License
 
-The code is MIT. The course content (module text, diagrams, scripts, playbooks and the data sheet) is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use it, adapt it and share it, with credit. The fonts carry their own open licenses. See `LICENSE`.
+The code is MIT. The course content (module text, diagrams, scripts, playbooks and the data sheet) is [CC0](https://creativecommons.org/publicdomain/zero/1.0/), public domain: use it, adapt it and share it, no credit needed. The fonts carry their own open licenses. See `LICENSE`.
 
 Feedback and corrections are welcome as GitHub issues.
