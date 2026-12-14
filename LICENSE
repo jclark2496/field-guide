@@ -1,16 +1,17 @@
 Field Guide is licensed in two parts.
 
-1. Course content: CC BY 4.0
+1. Course content: CC0 1.0 (public domain)
 
 The course content (the module text and diagrams in site/, the reference and
 video scripts in docs/scripts/, the playbooks and their source notes in
 docs/playbooks/, the curriculum plan, and the data sheet in docs/datasheet/)
-is licensed under the Creative Commons Attribution 4.0 International License.
-You may share and adapt it for any purpose, as long as you give credit, link
-to the license, and say if you changed it.
-https://creativecommons.org/licenses/by/4.0/
+is dedicated to the public domain under the Creative Commons CC0 1.0
+Universal dedication. You may copy, change and share it for any purpose,
+including commercially, without asking and without giving credit.
+https://creativecommons.org/publicdomain/zero/1.0/
 
-Credit line: "Field Guide (https://fieldguide.forkthis.ai), CC BY 4.0"
+Before December 13, 2026 this content was offered under CC BY 4.0. CC0 asks
+for less, so nothing taken under the earlier terms is affected.
 
 2. Code: MIT
 

@@ -49,7 +49,7 @@ Small flat **glyphs** on flip-card fronts were approved in Sept 2026 after the o
 
 ## Deployment
 
-- **Open to everyone (December 4, 2026).** The guide started behind a shared access code for its first audience, a partner group. It is now public and free to use: no gate, open to search engines (`robots.txt` allows all and lists `sitemap.xml`; only `404.html` is `noindex`), and the repository is public. Code is MIT, the content CC BY 4.0 (see `LICENSE`). `npm test` checks that the gate stays gone.
+- **Open to everyone (December 4, 2026).** The guide started behind a shared access code for its first audience, a partner group. It is now public and free to use: no gate, open to search engines (`robots.txt` allows all and lists `sitemap.xml`; only `404.html` is `noindex`), and the repository is public. Code is MIT, the content CC0 since December 13, 2026, when the owner dropped the credit requirement of CC BY 4.0 (see `LICENSE`). `npm test` checks that the gate stays gone.
 - Live at **fieldguide.forkthis.ai**, a subdomain of an already-categorized domain so web filters don't block a new one. The server keeps the CSP (`script-src 'self'`).
 - `scripts/deploy.sh` rsyncs `site/` — set `FG_HOST`/`FG_DEST`. It runs `npm test` first and will refuse to deploy if anything fails.
 - The hub footer links to the GitHub repository for source and feedback; every other footer says the guide is free to use and share.
